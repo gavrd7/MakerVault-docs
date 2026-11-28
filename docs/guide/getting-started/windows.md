@@ -18,7 +18,6 @@ You need:
 
 - a supported Windows version with hardware virtualisation enabled;
 - WSL2 for the normal Docker Desktop backend;
-- Git;
 - enough disk space for MakerVault, PostgreSQL, uploaded models/files, container images and backups.
 
 Microsoft's current WSL installation command, from an Administrator PowerShell or Windows Terminal, is:
@@ -57,15 +56,16 @@ docker run --rm hello-world
 
 All three commands should succeed.
 
-### 2. Clone MakerVault
+### 2. Download deployment files
 
 Choose a normal local folder. For example:
 
 ```powershell
 mkdir C:\MakerVault
 cd C:\
-git clone https://github.com/gavrd7/MakerVault.git MakerVault
 cd C:\MakerVault
+Invoke-WebRequest https://raw.githubusercontent.com/gavrd7/MakerVault/main/docker-compose.yml -OutFile docker-compose.yml
+Invoke-WebRequest https://raw.githubusercontent.com/gavrd7/MakerVault/main/.env.example -OutFile .env.example
 ```
 
 You can use another location under your user profile if you prefer.
@@ -84,7 +84,7 @@ Generate a Django secret:
 python -c "import secrets; print(secrets.token_urlsafe(64))"
 ```
 
-Run the command a second time for a separate PostgreSQL password.
+Generate three more distinct values for `POSTGRES_PASSWORD`, `MAKERVAULT_SLICER_WORKER_TOKEN` and `MAKERVAULT_SLICER_INSTALLER_TOKEN`.
 
 If Python is not installed on Windows, PowerShell can generate strong random values instead:
 
@@ -176,18 +176,20 @@ docker run --rm hello-world
 !!! important "Do not install a second Docker Engine unnecessarily"
     If you are using Docker Desktop's WSL integration, the Docker CLI inside WSL should talk to Docker Desktop. Do not also install and run an independent Docker daemon inside the same distribution unless you deliberately intend to manage two separate Docker environments.
 
-### 2. Keep the MakerVault checkout in the Linux filesystem
+### 2. Keep the MakerVault deployment directory in the Linux filesystem
 
-For better Linux filesystem behaviour, keep the repository under the WSL distribution, for example:
+For better Linux filesystem behaviour, keep the deployment files under the WSL distribution, for example:
 
 ```bash
 mkdir -p ~/apps
 cd ~/apps
-git clone https://github.com/gavrd7/MakerVault.git
+mkdir -p MakerVault
 cd MakerVault
+curl -fLO https://raw.githubusercontent.com/gavrd7/MakerVault/main/docker-compose.yml
+curl -fLO https://raw.githubusercontent.com/gavrd7/MakerVault/main/.env.example
 ```
 
-Prefer this over placing the active checkout under `/mnt/c/...` when using the WSL workflow.
+Prefer this over placing the active deployment directory under `/mnt/c/...` when using the WSL workflow.
 
 Windows can still browse these files through WSL's filesystem integration.
 
@@ -201,7 +203,7 @@ chmod 600 .env
 python3 -c "import secrets; print(secrets.token_urlsafe(64))"
 ```
 
-Generate a second value for `POSTGRES_PASSWORD`, edit `.env`, then:
+Generate separate values for `POSTGRES_PASSWORD`, `MAKERVAULT_SLICER_WORKER_TOKEN` and `MAKERVAULT_SLICER_INSTALLER_TOKEN`, edit `.env`, then:
 
 ```bash
 docker compose config --quiet
@@ -260,7 +262,7 @@ BACKUP_STORAGE=makervault_backups
 
 This is the least surprising configuration across Windows and WSL.
 
-If you use Docker Desktop with a WSL checkout, Linux-side bind mounts such as `/home/yourname/makervault-data/media` are preferable to Windows-mounted paths such as `/mnt/c/... ` for Linux-heavy workloads.
+If you use Docker Desktop with a WSL deployment directory, Linux-side bind mounts such as `/home/yourname/makervault-data/media` are preferable to Windows-mounted paths such as `/mnt/c/... ` for Linux-heavy workloads.
 
 If you deliberately use Windows bind mounts from PowerShell, Docker Desktop can translate Windows host paths, but permissions and path syntax differ from the Linux examples in this guide. Named volumes are therefore recommended until you specifically need host-visible folders.
 
@@ -282,7 +284,6 @@ Always protect the database, media and matching encryption key as one recovery s
 From the same PowerShell, Windows Terminal or WSL shell in which you normally manage the installation:
 
 ```text
-git pull --ff-only
 docker compose pull
 docker compose up -d
 docker compose ps
