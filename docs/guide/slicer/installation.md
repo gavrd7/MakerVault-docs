@@ -10,17 +10,16 @@ The **main MakerVault application** publishes AMD64 and ARM64 images, but the **
 
 ## Install the stack
 
-Follow the [Linux installation guide](../getting-started/install.md) for Docker prerequisites and server configuration. On a new checkout, generate your private configuration (including four separate application/database/slicer secrets), review server addresses, and start the standard stack:
+Follow the [Linux installation guide](../getting-started/install.md) for Docker prerequisites and server configuration. In a new deployment directory, generate your private configuration (including four separate application/database/slicer secrets), review server addresses, and start the standard stack:
 
 ```bash
-python3 scripts/generate_env_secrets.py
 sudo docker compose config --quiet
 sudo docker compose pull
 sudo docker compose up -d
 sudo docker compose ps
 ```
 
-There are **no Compose profiles, extra YAML overlays or local source builds** in the normal deployment. The slicer worker and engine installer run as separate restricted processes inside the one `makervault-slicer` container. The image provides the initial engine-store volume permissions on a new installation.
+There are **no Compose profiles, extra YAML overlays or local source builds** in the normal deployment. The slicer worker and engine installer run as separate restricted processes inside the one `makervault-slicer` container. The image containing the storage migration prepares ordinary root-owned bind mounts and named volumes on startup, without a fifth container or additional Compose capabilities.
 
 **Slicer image:** `ghcr.io/gavrd7/makervault-slicer:1.7.0`. Creating the `v1.7.0` release tag automatically publishes both the MakerVault application image and its matching slicer image through one release workflow. The application image includes the reviewed slicer digest, so normal installers do not need to copy image hashes into `.env`. The older `0.1.0` image cannot run the combined worker/installer entry point and must not be substituted.
 
@@ -28,7 +27,7 @@ There are **no Compose profiles, extra YAML overlays or local source builds** in
 
 Open **MakerVault Slicer → View engine installations**. Select an approved OrcaSlicer, Creality Print or Bambu Studio engine/version and use the available **Install**, **Update**, **Switch** and **Uninstall** actions. Choose compatible native machine, process and filament profiles before slicing.
 
-The worker and installer authenticate using two different private tokens. The setup script generates both; there is normally no need to edit them manually. Advanced installations may pin the combined image by digest or add a reviewed native engine identity to `.env`.
+The worker and installer authenticate using two different private tokens. Configure both distinct strong tokens in `.env` during initial installation; preserve them on upgrades. Advanced installations may pin the combined image by digest or add a reviewed native engine identity to `.env`.
 
 ## Update safely
 
@@ -46,6 +45,6 @@ Keep your existing `.env`, database, media, encryption key and slicer engine vol
 
 By default, installed native engines persist in the Docker volume `makervault_slicer_engines`. In your private `.env`, set `SLICER_ENGINE_STORAGE=/srv/makervault/slicer-engines` to use a custom absolute host directory instead. This is independent of the existing paths for PostgreSQL, Redis, MakerVault media, keys and backups.
 
-On a **new** host directory, set owner UID/GID `10002:10002` and mode `0755` before starting. For an **existing** installation, first back up, migrate and verify all installed engine files and the registry; changing the path does not automatically move them. See [Storage](../getting-started/storage.md#prepare-a-custom-slicer-engine-directory).
+A standard root-owned host directory is prepared automatically by the image containing the migration; existing compliant installer-owned directories remain supported. For an **existing** installation, first back up, migrate and verify all installed engine files and the registry; changing the path does not automatically move them. See [Storage](../getting-started/storage.md#prepare-a-custom-slicer-engine-directory).
 
 See [Engines and profiles](engines.md), [Workbench](workbench.md) and [Troubleshooting](troubleshooting.md) for everyday slicing.
