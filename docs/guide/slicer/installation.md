@@ -25,7 +25,7 @@ There are **no Compose profiles, extra YAML overlays or local source builds** in
 
 ## Install an engine
 
-Open **MakerVault Slicer → View engine installations**. Select an approved OrcaSlicer, Creality Print or Bambu Studio engine/version and use the available **Install**, **Update**, **Switch** and **Uninstall** actions. Choose compatible native machine, process and filament profiles before slicing.
+Open **MakerVault Slicer → View engine installations**. Select an available native slicer engine/version and use the available **Install**, **Update**, **Switch** and **Uninstall** actions. The installer discovers digest-bearing official Linux releases, verifies native runtime compatibility and activates only a successfully installed version. OrcaSlicer retains a separately reviewed MakerVault custom build where upstream is incompatible; PrusaSlicer Linux runtimes are published independently of the MakerVault application. The official profile browser follows the active installed version of each engine and resolves profiles from the matching upstream source. Unverified slicing features still require appropriate runtime qualification. Choose compatible native machine, process and filament profiles before slicing.
 
 The worker and installer authenticate using two different private tokens. Configure both distinct strong tokens in `.env` during initial installation; preserve them on upgrades. Advanced installations may pin the combined image by digest or add a reviewed native engine identity to `.env`.
 
