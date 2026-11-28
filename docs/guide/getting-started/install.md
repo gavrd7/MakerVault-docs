@@ -19,7 +19,7 @@ Install the remaining tools on Debian/Ubuntu:
 
 ```bash
 sudo apt update
-sudo apt install git python3 nano
+sudo apt install curl python3 nano
 ```
 
 Verify Docker:
@@ -34,18 +34,16 @@ sudo docker run --rm hello-world
 
 ## 2. Download the deployment files
 
-Clone the public MakerVault repository:
+Download the deployment files only (no Git checkout):
 
 ```bash
-mkdir -p ~/apps
-cd ~/apps
-git clone https://github.com/gavrd7/MakerVault.git
-cd MakerVault
+mkdir -p ~/apps/MakerVault
+cd ~/apps/MakerVault
+curl -fLO https://raw.githubusercontent.com/gavrd7/MakerVault/main/docker-compose.yml
+curl -fLO https://raw.githubusercontent.com/gavrd7/MakerVault/main/.env.example
 ```
 
-The repository contains the Compose configuration, `.env.example`, the application and slicer source. The normal installation uses the published container image rather than compiling that source.
-
-The default image is:
+The normal installation uses the published images, not source code. The default image is:
 
 ```text
 ghcr.io/gavrd7/makervault:latest
@@ -69,7 +67,7 @@ chmod 600 .env
 python3 -c "import secrets; print(secrets.token_urlsafe(64))"
 ```
 
-Copy the generated random value. It is your **Django secret key**, not your login password or file-encryption key. Generate a second value for the database password by running the Python command again.
+Copy the generated random value. It is your **Django secret key**, not your login password or file-encryption key. Generate three more distinct values for the database password, worker token and installer token.
 
 Find your server's network address:
 
@@ -89,6 +87,8 @@ Edit the existing lines rather than adding duplicate entries:
 | --- | --- |
 | `DJANGO_SECRET_KEY` | Your first generated random value |
 | `POSTGRES_PASSWORD` | Your second generated random value |
+| `MAKERVAULT_SLICER_WORKER_TOKEN` | Your third generated random value |
+| `MAKERVAULT_SLICER_INSTALLER_TOKEN` | Your fourth generated random value |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1,192.168.1.50` with your actual IP; no scheme or port |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | `http://localhost:8765,http://192.168.1.50:8765` with your actual IP |
 | `TRUST_PROXY_HEADERS` | `false` for this direct-access installation |
@@ -128,7 +128,7 @@ Press **Ctrl+C** to stop following logs; this does not stop MakerVault.
 
 The normal installation starts **four separate containers**: MakerVault, `makervault-slicer`, PostgreSQL and Redis. Docker Compose uses the single `docker-compose.yml`, downloads the application and slicer images from GHCR, and connects the services to one Docker network. PostgreSQL, Redis and the slicer have **no published host ports**.
 
-The initial setup script creates different secrets for the worker and engine installer. A new engine-store volume is prepared by the reviewed slicer image; the stack has exactly four services. Use [the separate slicer guide](../slicer/installation.md) to install and select your native engine.
+Set distinct private worker and installer tokens in `.env`. The slicer image containing the storage migration prepares ordinary root-owned bind mounts and named volumes at startup; the stack has exactly four services. Use [the separate slicer guide](../slicer/installation.md) to install and select your native engine.
 
 The release workflow automatically publishes the MakerVault and combined slicer images for `v1.7.0`, and includes the slicer's verified digest in the application image. The deployment uses the combined `ghcr.io/gavrd7/makervault-slicer:1.7.0` image. The earlier `makervault-slicer:0.1.0` image is incompatible with the combined entry point.
 
