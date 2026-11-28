@@ -21,7 +21,6 @@ On the host in the MakerVault deployment directory:
 
 ```bash
 sudo docker compose config --quiet
-sudo docker compose config --quiet
 sudo docker compose ps
 sudo docker compose logs --tail=100 slicer-worker
 ```
@@ -34,7 +33,7 @@ When reporting a problem, include the MakerVault version/commit, exact slicer en
 
 ## Official catalogue version mismatch
 
-If an installed engine version has no matching approved profile catalogue, select an installed version with a matching catalogue using the engine manager. Do not substitute another version's catalogue by changing its displayed release number. Existing saved profiles and engines need not be deleted.
+The profile browser reads the active installed engine version from the installer whenever official search opens. Installing an additional version without activating it does not change the profile source. Use View engine installations → Switch, then reopen profile search; the matching release should update automatically. Older saved drafts and native profiles retain their original version identity. Never relabel an incompatible native preset as another release. If the catalogue is absent, inspect the official upstream source and installer availability, not only the workspace selection.
 
 ## Engine-store startup permissions
 
