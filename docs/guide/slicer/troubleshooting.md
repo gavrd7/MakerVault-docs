@@ -17,7 +17,7 @@ MakerVault's Model Library, printer monitoring and G-code management work withou
 
 ## Safe checks
 
-On the host in the MakerVault checkout:
+On the host in the MakerVault deployment directory:
 
 ```bash
 sudo docker compose config --quiet
@@ -31,3 +31,11 @@ These checks do not start a print. Do not disable identity checks, grant the web
 If upgrading from earlier staging/development releases, the old multiple Compose overlays have been retired. Review your private `.env`, former `.slicer-staging.env`, installed engine volume and custom Compose settings before switching. The [single-Compose installation guide](installation.md) and [MakerVault update guide](../administration/updates.md) explain the migration safety boundaries.
 
 When reporting a problem, include the MakerVault version/commit, exact slicer engine/version, printer model/topology, non-secret worker diagnostics and what native G-code did or did not contain. Redact accounts, file names, host addresses and tokens.
+
+## Official catalogue version mismatch
+
+If an installed engine version has no matching approved profile catalogue, select an installed version with a matching catalogue using the engine manager. Do not substitute another version's catalogue by changing its displayed release number. Existing saved profiles and engines need not be deleted.
+
+## Engine-store startup permissions
+
+Check `docker compose logs slicer-worker`. The image containing the storage migration prepares ordinary root-owned stores automatically; unrelated owners, unsafe write modes, extended ACLs and filesystems that refuse POSIX group changes require review. Keep the engine data and avoid recursive permission changes or `down -v`.
