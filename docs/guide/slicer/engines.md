@@ -47,6 +47,10 @@ The renderer uses source geometry for library thumbnails, while any user-selecte
 
 For daily work, see [Prepare, paint and slice](workbench.md). For missing profiles or rejected jobs, see [Troubleshooting](troubleshooting.md).
 
+## Changes merged after application v1.7.2
+
+Merged [PR #214](https://github.com/gavrd7/MakerVault/pull/214) discovers digest-verified compatible official Creality and Bambu native releases and matches catalogue profiles to the **active installed** engine version, not merely the engine selected in the workbench. Existing independently installed runtimes and saved drafts remain intact; a newly discovered binary may still need release-specific advanced painting or physical-printer qualification. This belongs to an application release **after v1.7.2**. See the [release-transition guide](../post-v1-7-2.md).
+
 ## Dynamic releases and custom runtime exceptions
 
 Creality Print and Bambu Studio use version-matched official GitHub release assets on supported Linux platforms. The installer checks publisher-provided digests and tests headless CLI startup before activating a download. Matching native profile catalogues are resolved from the exact stable upstream release and recorded by immutable source commit. **A successful install is not proof of every advanced slicing feature**; the corresponding native project and output still need validation.
