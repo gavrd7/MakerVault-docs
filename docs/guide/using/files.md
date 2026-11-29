@@ -13,7 +13,7 @@ A file can remain standalone. Attach or detach a project later without uploading
 
 ## Full-detail large G-code preview (v1.7.3)
 
-In v1.7.3, including [PR #208](https://github.com/gavrd7/MakerVault/pull/208), large plain-text G-code is indexed in complete streamed layer batches, instead of limiting all displayed paths to the first 32 MiB or a fixed global number of moves. The 3D toolpath remains geometrically detailed; the viewer may choose line drawing on large sources to reduce GPU memory. On a slow/unstable iPhone browser, choose **Retry remaining layers** to resume an interrupted load without losing finished layers. Check the full layer count before relying on the preview. This is viewing only: no G-code modifications, reslicing or printer submission occurs. [v1.7.3 release guide](../post-v1-7-2.md).
+In v1.7.3, including [PR #208](https://github.com/gavrd7/MakerVault/pull/208), large plain-text G-code is indexed in complete streamed layer batches, instead of limiting all displayed paths to the first 32 MiB or a fixed global number of moves. The 3D toolpath remains geometrically detailed; the viewer may choose line drawing on large sources to reduce GPU memory. On a slow/unstable iPhone browser, choose **Retry remaining layers** to resume an interrupted load without losing finished layers. Check the full layer count before relying on the preview. This is viewing only: no G-code modifications, reslicing or printer submission occurs. [v1.7.3 release guide](../v1-7-3.md).
 
 ## G-code library and XY inspection
 
