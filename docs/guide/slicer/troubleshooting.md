@@ -29,6 +29,7 @@ On the host in the MakerVault deployment directory:
 sudo docker compose config --quiet
 sudo docker compose ps
 sudo docker compose logs --tail=100 makervault-slicer
+# For an unchanged older Compose file, use: sudo docker compose logs --tail=100 slicer-worker
 ```
 
 These checks do not start a print. Do not disable identity checks, grant the web app Docker-socket access, use a sample worker image as if it were approved, or run `docker compose down -v` to troubleshoot.
