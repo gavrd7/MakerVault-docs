@@ -15,6 +15,8 @@ Learn to install MakerVault, record what you own and bring your projects, files 
 
 ## MakerVault Slicer
 
+**PrusaSlicer release note:** The [Prusa integration PR #213](https://github.com/gavrd7/MakerVault/pull/213) has passed native PrusaSlicer 2.9.7 acceptance. It adds Prusa/MMU/XL/INDX tool mapping to the same workbench, but is available only in an application release containing that PR; the v1.7.0 baseline above still describes the earlier three-engine release.
+
 The dedicated [MakerVault Slicer guide](slicer/index.md) covers [installation](slicer/installation.md) using the single `docker-compose.yml` file without extra profiles, [engine and profile management](slicer/engines.md), [painting and slicing](slicer/workbench.md), and [troubleshooting](slicer/troubleshooting.md). Native engine output and compatible printer firmware still require review before a physical print.
 
 ## G-code Library and printer submission
