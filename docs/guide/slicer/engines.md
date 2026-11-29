@@ -49,7 +49,7 @@ For daily work, see [Prepare, paint and slice](workbench.md). For missing profil
 
 ## Native engine management in v1.7.3
 
-Merged [PR #214](https://github.com/gavrd7/MakerVault/pull/214) discovers digest-verified compatible official Creality and Bambu native releases and matches catalogue profiles to the **active installed** engine version, not merely the engine selected in the workbench. Existing independently installed runtimes and saved drafts remain intact; a newly discovered binary may still need release-specific advanced painting or physical-printer qualification. This is part of **v1.7.3**. See the [v1.7.3 release guide](../post-v1-7-2.md).
+Merged [PR #214](https://github.com/gavrd7/MakerVault/pull/214) discovers digest-verified compatible official Creality and Bambu native releases and matches catalogue profiles to the **active installed** engine version, not merely the engine selected in the workbench. Existing independently installed runtimes and saved drafts remain intact; a newly discovered binary may still need release-specific advanced painting or physical-printer qualification. This is part of **v1.7.3**. See the [v1.7.3 release guide](../v1-7-3.md).
 
 ## Dynamic releases and custom runtime exceptions
 
