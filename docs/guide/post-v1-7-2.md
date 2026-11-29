@@ -1,13 +1,11 @@
-# Changes since MakerVault v1.7.2
+# MakerVault v1.7.3 — what's new
 
-The most recent tagged **application release is
-[v1.7.2](https://github.com/gavrd7/MakerVault/releases/tag/v1.7.2)**,
-published **24 November 2026**. This page explains user-facing slicer fixes
-**merged into application `main` after that tag**. They are **not features
-of the published v1.7.2 image**. Use them only after installing a later
-published release containing the relevant changes.
+**MakerVault v1.7.3** combines the slicer improvements merged since
+[v1.7.2](https://github.com/gavrd7/MakerVault/releases/tag/v1.7.2)
+with the PrusaSlicer integration from [PR #213](https://github.com/gavrd7/MakerVault/pull/213).
+The changes below are part of the **v1.7.3 release**, not older v1.7.2 installations.
 
-## What has changed
+## Improvements in v1.7.3
 
 | Merged work | What to expect |
 | --- | --- |
@@ -17,6 +15,7 @@ published release containing the relevant changes.
 | [#208](https://github.com/gavrd7/MakerVault/pull/208) | Adaptive CPU/memory-aware slicing preparation and repeated-mesh reuse; lossless streaming of complete large G-code previews, smaller cached blocks, mobile resume using **Retry remaining layers** |
 | [#214](https://github.com/gavrd7/MakerVault/pull/214) | Persistent slicer engine-store startup fixes, digest-verified official Creality/Bambu version discovery, and a profile browser that matches the **currently installed/active** engine release |
 | [#215](https://github.com/gavrd7/MakerVault/pull/215) | **Open project (.3mf)** now has a safe *geometry import* fallback for supported external slicer 3MF archives lacking MakerVault's saved-project manifest |
+| [#213](https://github.com/gavrd7/MakerVault/pull/213) | **PrusaSlicer 2.9.7** joins OrcaSlicer, Creality Print and Bambu Studio as a fourth native slicing engine; verified MMU, XL and INDX tool mapping, model-local painting, modifiers and compatible combined colour/support/seam/fuzzy operations |
 
 Some PRs were development-only: [#204](https://github.com/gavrd7/MakerVault/pull/204)
 and [#217](https://github.com/gavrd7/MakerVault/pull/217) reconciled branches
@@ -24,10 +23,11 @@ rather than adding separate UI functions. The prematurely merged
 PrusaSlicer [#199](https://github.com/gavrd7/MakerVault/pull/199)
 was deliberately reverted by
 [#212](https://github.com/gavrd7/MakerVault/pull/212).
-The completed, native-binary-tested Prusa integration is in
-[open application PR #213](https://github.com/gavrd7/MakerVault/pull/213);
-it is **not part of v1.7.2**. See [Prusa MMU, XL and INDX](slicer/engines.md#prusa-mmu-xl-and-indx-native-materials)
-for its release-dependent guidance.
+The completed, native-binary-tested PrusaSlicer integration is included in
+**v1.7.3** via [PR #213](https://github.com/gavrd7/MakerVault/pull/213).
+See [Prusa MMU, XL and INDX](slicer/engines.md#prusa-mmu-xl-and-indx-native-materials)
+for verified operations, the known native 2.9.7 MMU variable-layer limitation
+and the separate physical-printer qualification boundary.
 
 ## Open a foreign 3MF safely
 
@@ -82,8 +82,8 @@ toolhead selection, temperature, native material settings or printer database.
 
 1. Back up the database, uploaded media, encryption keys, `.env` and engine
    storage before changing release images; preserve the current install.
-2. Confirm the newer application **and** slicer GHCR images have actually
-   been published. Keep the normal **four-container** Compose topology;
+2. Use the matching **v1.7.3 application and slicer GHCR image tags**.
+   Keep the normal **four-container** Compose topology;
    from the configured directory run `sudo docker compose pull` and
    `sudo docker compose up -d`, never `down -v`.
 3. Check **View engine installations** for active native version and reopen
