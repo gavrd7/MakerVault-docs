@@ -1,6 +1,6 @@
 # Install and manage MakerVault Slicer
 
-MakerVault v1.7.3 includes **`makervault-slicer`**, a separate container supplied through GHCR. The application, slicer, PostgreSQL and Redis are the **four long-running services**. They share one Docker network named `makervault`. Only MakerVault's user-facing web/camera ports are published; slicer, PostgreSQL and Redis remain internal.
+MakerVault v1.7.3 includes **`makervault-slicer`**, a separate container supplied through GHCR. The application, slicer, PostgreSQL and Redis are the **four long-running services**. The Docker Compose **service key** and the container name are both `makervault-slicer`; `slicer-worker` remains an internal network alias for older worker/installer clients. If upgrading from the previous Compose key, follow the [one-time service rename instructions](../administration/updates.md#updating-makervault) before recreating the container. They share one Docker network named `makervault`. Only MakerVault's user-facing web/camera ports are published; slicer, PostgreSQL and Redis remain internal.
 
 ## Supported platforms (v1.7.3)
 
