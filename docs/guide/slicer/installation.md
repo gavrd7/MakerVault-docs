@@ -1,6 +1,6 @@
 # Install and manage MakerVault Slicer
 
-MakerVault v1.7.0 includes **`makervault-slicer`**, a separate container supplied through GHCR. The application, slicer, PostgreSQL and Redis are the **four long-running services**. They share one Docker network named `makervault`. Only MakerVault's user-facing web/camera ports are published; slicer, PostgreSQL and Redis remain internal.
+The latest tagged MakerVault v1.7.2 release includes **`makervault-slicer`**, a separate container supplied through GHCR. The application, slicer, PostgreSQL and Redis are the **four long-running services**. They share one Docker network named `makervault`. Only MakerVault's user-facing web/camera ports are published; slicer, PostgreSQL and Redis remain internal.
 
 ## Supported platforms (v1.7.0)
 
@@ -21,7 +21,7 @@ sudo docker compose ps
 
 There are **no Compose profiles, extra YAML overlays or local source builds** in the normal deployment. The slicer worker and engine installer run as separate restricted processes inside the one `makervault-slicer` container. The image containing the storage migration prepares ordinary root-owned bind mounts and named volumes on startup, without a fifth container or additional Compose capabilities.
 
-**Slicer image:** `ghcr.io/gavrd7/makervault-slicer:1.7.0`. Creating the `v1.7.0` release tag automatically publishes both the MakerVault application image and its matching slicer image through one release workflow. The application image includes the reviewed slicer digest, so normal installers do not need to copy image hashes into `.env`. The older `0.1.0` image cannot run the combined worker/installer entry point and must not be substituted.
+**Example latest tagged slicer image:** `ghcr.io/gavrd7/makervault-slicer:1.7.2`. Creating the matching `v1.7.2` release tag automatically publishes both the MakerVault application image and its matching slicer image through one release workflow. The application image includes the reviewed slicer digest, so normal installers do not need to copy image hashes into `.env`. The legacy `0.1.0` image cannot run the combined worker/installer entry point and must not be substituted.
 
 ## Install an engine
 
