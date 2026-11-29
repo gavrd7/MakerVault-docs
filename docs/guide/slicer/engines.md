@@ -1,6 +1,6 @@
 # Slicing engines and native profiles
 
-The v1.7.0 release integrates **OrcaSlicer**, **Creality Print** and **Bambu Studio**. **PrusaSlicer 2.9.7** integration has completed native acceptance in [MakerVault PR #213](https://github.com/gavrd7/MakerVault/pull/213) and is available with the application release that merges it, not on v1.7.0 installations. Each engine is an independently installed native executable with its own version, source-verified integrity hashes, machine presets, processes and filament presets. Choosing a printer brand never forces a particular engine.
+MakerVault **v1.7.3 includes OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer 2.9.7** as independently installed native slicing engines. The [Prusa integration PR #213](https://github.com/gavrd7/MakerVault/pull/213) provides its signed MMU, XL and INDX mappings and genuine native G-code acceptance. Each engine is an independently installed native executable with its own version, source-verified integrity hashes, machine presets, processes and filament presets. Choosing a printer brand never forces a particular engine.
 
 ## Engine lifecycle
 
@@ -47,9 +47,9 @@ The renderer uses source geometry for library thumbnails, while any user-selecte
 
 For daily work, see [Prepare, paint and slice](workbench.md). For missing profiles or rejected jobs, see [Troubleshooting](troubleshooting.md).
 
-## Changes merged after application v1.7.2
+## Native engine management in v1.7.3
 
-Merged [PR #214](https://github.com/gavrd7/MakerVault/pull/214) discovers digest-verified compatible official Creality and Bambu native releases and matches catalogue profiles to the **active installed** engine version, not merely the engine selected in the workbench. Existing independently installed runtimes and saved drafts remain intact; a newly discovered binary may still need release-specific advanced painting or physical-printer qualification. This belongs to an application release **after v1.7.2**. See the [release-transition guide](../post-v1-7-2.md).
+Merged [PR #214](https://github.com/gavrd7/MakerVault/pull/214) discovers digest-verified compatible official Creality and Bambu native releases and matches catalogue profiles to the **active installed** engine version, not merely the engine selected in the workbench. Existing independently installed runtimes and saved drafts remain intact; a newly discovered binary may still need release-specific advanced painting or physical-printer qualification. This is part of **v1.7.3**. See the [v1.7.3 release guide](../post-v1-7-2.md).
 
 ## Dynamic releases and custom runtime exceptions
 
