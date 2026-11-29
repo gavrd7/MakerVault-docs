@@ -33,10 +33,12 @@ You can manage electronic boards and components, create projects and bills of ma
 | --- | --- |
 | **Projects and electronics** | Organise projects, boards, components, physical inventory, BOM allocations, technical files and wiring diagrams. |
 | **3D printing** | Manage printers, filament, physical/reusable spools, models, print history and printed parts. Monitor supported printers and camera feeds. |
-| **MakerVault Slicer** | Prepare STL/3MF models and slice with independently installed **OrcaSlicer, Creality Print or Bambu Studio**. Use compatible native profiles, object settings, material painting, supports and other engine-supported tools, then review G-code before printing. |
+| **MakerVault Slicer** | Prepare STL/3MF models with independently installed **OrcaSlicer, Creality Print or Bambu Studio**, plus **PrusaSlicer with its integration release (MakerVault PR #213)**. Use compatible native profiles, object settings, multi-tool painting, modifiers, supports and engine-specific tools, then review G-code before printing. |
 | **G-code Library** | Keep private G-code files, inspect their metadata and preview, browse supported printer files, and explicitly upload or start compatible jobs. |
 | **MakerTags and connected devices** | Generate QR/NFC identifiers, link physical items to records and use a paired RFID/NFC terminal for supported tag workflows. |
 | **Accounts and administration** | Manage users, permissions, secure sign-in options, HTTPS, integrations, storage, backups and restoration. |
+
+**PrusaSlicer availability:** PrusaSlicer 2.9.7 integration is verified in [MakerVault PR #213](https://github.com/gavrd7/MakerVault/pull/213), but does **not** ship retroactively with v1.7.0. The release that includes PR #213 enables Prusa through the existing engine installer and browser workbench; read the [Prusa/MMU/XL/INDX guidance](docs/guide/slicer/engines.md#prusa-mmu-xl-and-indx-native-materials) for tool mapping and validated restrictions.
 
 Native slicer-engine compatibility varies by engine, profile, printer and firmware. Slicing and printer submission are separate actions: MakerVault does not automatically start a print just because G-code was generated.
 
