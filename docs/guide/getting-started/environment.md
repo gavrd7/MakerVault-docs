@@ -71,7 +71,7 @@ ghcr.io/gavrd7/makervault:latest
 You normally do not need to add anything to `.env`. If you want to stay on a specific release until you deliberately upgrade, set:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.0
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.3
 ```
 
 This setting controls only the MakerVault application image. It does not change your database or storage. For the standard installation, use the published GHCR images; no local build is required.
@@ -82,9 +82,9 @@ The standard installation includes a separate `makervault-slicer` container, alo
 
 For a new installation, `python3 scripts/generate_env_secrets.py` creates **four separate secrets**: the Django key, PostgreSQL password, slicer worker token and slicer installer token. Do not copy passwords or tokens from examples, commit your private `.env`, or share expanded Compose configuration.
 
-The combined slicer runs from the published `ghcr.io/gavrd7/makervault-slicer:1.7.0` GHCR image. The release workflow automatically publishes the slicer before the application image and embeds its immutable image digest into the application; no manual slicer image/digest entries are needed in `.env`. Administrators manage the actual OrcaSlicer, Creality Print and Bambu Studio engines in the application. Advanced deployments may pin the reviewed combined image digest or approved native engine identities in `.env`; see the [Slicer installation guide](../slicer/installation.md).
+The combined slicer runs from the published `ghcr.io/gavrd7/makervault-slicer:1.7.3` GHCR image. The release workflow automatically publishes the slicer before the application image and embeds its immutable image digest into the application; no manual slicer image/digest entries are needed in `.env`. Administrators manage the actual OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer engines in the application. Advanced deployments may pin the reviewed combined image digest or approved native engine identities in `.env`; see the [Slicer installation guide](../slicer/installation.md).
 
-The former `makervault-slicer:0.1.0` image is not compatible with the combined worker/installer. Use the reviewed v1.7.0 image.
+The former `makervault-slicer:0.1.0` image is not compatible with the combined worker/installer. Use the reviewed v1.7.3 image.
 
 ## Custom slicer and service storage
 

@@ -11,26 +11,21 @@ MakerVault uses published application and slicer images from GHCR, managed by on
 
 ## Recommended: update the pre-built GHCR image
 
-From your MakerVault checkout:
+From the directory containing your existing Compose configuration (no Git required):
 
 ```bash
-git status --short
-git rev-parse HEAD
-git fetch --prune origin
-git switch main
-git pull --ff-only origin main
 sudo docker compose pull
 sudo docker compose up -d
 sudo docker compose ps
 sudo docker compose logs --tail=100 makervault
 ```
 
-`docker compose pull` downloads the current MakerVault image and any newer PostgreSQL/Redis image allowed by the Compose file. `docker compose up -d` then recreates only what needs changing.
+`docker compose pull` downloads the current MakerVault application and slicer images and any newer PostgreSQL/Redis image allowed by the Compose file. `docker compose up -d` then recreates only what needs changing.
 
 If you pin `MAKERVAULT_IMAGE` in `.env`, change that value to the release you intend to run before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.0
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.3
 ```
 
 ## Upgrading with MakerVault Slicer
@@ -44,9 +39,13 @@ sudo docker compose up -d
 sudo docker compose ps
 ```
 
-Installed native engine binaries and their registry persist in the separate engine-store volume. Updates to MakerVault and its combined slicer image do not automatically authorise changing engine versions; use the engine manager for approved changes.
+Installed native engine binaries and their registry persist in the separate engine-store named volume or bind mount. The image containing the storage migration prepares ordinary root-owned mounts without Compose changes; compliant installer-owned stores are retained. Check `docker compose logs slicer-worker` if the filesystem rejects migration. Never delete engine storage to resolve permissions. Updating the application does not automatically change active native engine versions. The engine manager discovers compatible releases, verifies downloads, switches retained versions and explicitly uninstalls engines. Official profile search follows the active engine version selected by the installer. OrcaSlicer's reviewed custom build and independently published Prusa Linux runtimes retain their own integrity checks.
 
 **Older staging deployments:** the previous Compose overlays are retired. Before upgrading, identify your existing private `.env`, any `.slicer-staging.env`, Docker volumes and installed engine identities. Preserve everything and verify the combined release image and permissions before removing legacy services. Do not run `docker compose down -v`: it can erase database, media, keys and slicer engine storage.
+
+## Upgrading to v1.7.3
+
+The [v1.7.3 release guide](../v1-7-3.md) covers included improvements to large plates, Creality single-filament multi-model slicing, lossless mobile G-code preview, external 3MF imports, source-derived thumbnails, native engine management and PrusaSlicer 2.9.7. Use matching **v1.7.3 application and slicer images**. Preserve `.env`, database, encryption keys, media and engine store, and verify native engine version/profile matches after updating.
 
 ## Check the result
 

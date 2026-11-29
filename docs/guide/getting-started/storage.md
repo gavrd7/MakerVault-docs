@@ -36,7 +36,7 @@ Docker's [volumes guide](https://docs.docker.com/engine/storage/volumes/) and [b
 | `BACKUP_STORAGE` | Managed `.mvbackup` recovery bundles and validation metadata | `/app/backups` |
 | `SLICER_ENGINE_STORAGE` | Installed slicer engines and version registry | `/opt/engine-store` in `makervault-slicer` |
 
-Your source folder, containing `docker-compose.yml` and `.env`, is separate. Keeping a copy of the source folder alone does not back up these persistent data locations.
+Your deployment folder, containing `docker-compose.yml` and `.env`, is separate. Keeping a copy of the source folder alone does not back up these persistent data locations.
 
 ## Option A: keep the named-volume defaults
 
@@ -63,7 +63,7 @@ For a **new Linux installation**, you might choose this layout. For Docker Deskt
 
 | Host folder | Purpose |
 | --- | --- |
-| `/srv/makervault/app` | Optional location for the cloned source and `.env` |
+| `/srv/makervault/app` | Optional location for the Compose configuration and `.env` |
 | `/srv/makervault/media` | Live uploads/images |
 | `/srv/makervault/keys` | Live encryption key |
 | `/srv/makervault/postgres` | Live database files |
@@ -126,15 +126,7 @@ Do not run `sudo id` to find your normal user's IDs; it reports root's IDs. Make
 
 ### Prepare a custom slicer engine directory
 
-The slicer engine installer runs as Linux UID/GID `10002:10002`; the separate worker cannot modify its engine binaries. On a fresh Linux host path:
-
-```bash
-sudo mkdir -p /srv/makervault/slicer-engines
-sudo chown 10002:10002 /srv/makervault/slicer-engines
-sudo chmod 0755 /srv/makervault/slicer-engines
-```
-
-Keep that directory owned by UID 10002 and not writable by group or other users. The default named Docker volume inherits the required permissions from the combined slicer image. Your other data directories remain independently configurable.
+The slicer engine installer runs as Linux UID/GID `10002:10002`; the separate worker cannot modify its engine binaries. The image containing the storage migration prepares ordinary root-owned bind mounts using installer GID `10002` and mode `0775`. Existing secure installer-owned stores are left unchanged. The worker cannot write to either layout. Keep host GID 10002 reserved from unrelated users with access to the store. Extended ACLs, unrelated ownership, unsafe modes or filesystems refusing POSIX group changes require administrator review. Named volumes are also supported.
 
 Changing from a named volume to a host path **does not copy existing engines**. Back up and migrate the old files, permissions and version registry before switching, then test native engine availability. Do not delete volumes or use `docker compose down -v`. Use a local Linux filesystem that supports standard ownership and permissions.
 

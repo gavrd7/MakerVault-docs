@@ -1,6 +1,6 @@
 # Prepare, paint and slice models
 
-The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print and Bambu Studio** share the main workflow while retaining their own profile and capability restrictions.
+The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer** share the same desktop/mobile workbench in **MakerVault v1.7.3**, with each engine retaining its own native profiles and topology-specific restrictions.
 
 ## From a model to G-code
 
@@ -32,6 +32,23 @@ Painting is a change to the native project's material/process data, not merely t
 Support-enforcer and blocker regions, seams, fuzzy skin and variable heights are supported **only where the selected native engine honours them**. Make sure a requested change has affected the generated G-code rather than judging only by visible UI colours. MakerVault rejects selected native output mismatches where verified audits exist.
 
 Physical spool records in MakerVault are separate from the engine's material presets. A spool suggestion does not automatically map a Creality CFS, Bambu AMS or other printer material slot, start a print or reduce stock.
+
+## Prusa multicolour, support and variable layers
+
+When PrusaSlicer is installed, select your **MMU** or independent **XL/INDX** printer profile first. The engine manager and official profile browser use the active installed engine version; the tool list then follows the printer's reported native logical tool count. Assign compatible filament presets to all used tools, not just a display swatch or spool name. A Prusa MMU colour job needs a verified purge tower, while XL/INDX independent heads are not MMU material changers.
+
+You can use the shared paint, model-selection, modifier, support-enforcer, seam and fuzzy tools for the native Prusa behaviours covered by the selected engine version/profile. Verified PrusaSlicer 2.9.7 projects include multiple independently painted models, multi-swatch regions, signed modifier/cavity effects and compatible concurrent colour/support/seam/fuzzy requests. Native G-code deposition is checked; unsupported combinations return an explicit error rather than quietly omitting an operation.
+
+**Important restriction:** PrusaSlicer 2.9.7's native MMU multi-material execution does not produce valid G-code for object-local variable-layer-height requests. Use compatible fixed layers for MMU multicolour, or choose a supported independent-toolhead or single-material route when variable layers are required. Physical printer start and PrusaLink acknowledgements still require a compatible adapter, explicit confirmation and real hardware evidence.
+
+## External 3MF projects, dense plates and complete previews in v1.7.3
+
+The improvements in [the v1.7.3 release guide](../v1-7-3.md) include:
+
+- **Open project (.3mf)** accepts both MakerVault-saved projects and supported 3MF files created in other slicers. MakerVault projects preserve their saved editable data; **foreign projects import geometry into one new plate only**, with an explicit notice that original manufacturer profiles, painting, multiple plate/part editability and slicer settings were not reconstructed. Recheck all settings before slicing.
+- **Dense/mixed plates** can admit up to 200 instances, while retaining source and combined geometry, memory, CPU, and native engine limits. This is not unlimited bed capacity; verify each position and result. Ordinary Creality **single-material** multi-model slicing uses placed STL without modifying CFS/paint/modifier routes.
+- **Large G-code layer viewing** streams complete file layers losslessly and retains original moves. If a mobile request fails, select **Retry remaining layers** to continue loading, rather than reslicing or accepting a partial 70-of-240-layer view.
+- **Thumbnail appearance** is generated from source geometry where possible, preserving true cavities, negative cuts and surface paint. The displayed colour favours physically loaded filament slots, then linked spools and saved/native swatches; a manual override affects the thumbnail **only**, not real printer tools or material settings.
 
 ## G-code inspection and printing
 

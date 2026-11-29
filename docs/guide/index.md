@@ -10,10 +10,14 @@ Learn to install MakerVault, record what you own and bring your projects, files 
 [MakerVault Slicer guide](slicer/index.md)
 </div>
 
-!!! info "MakerVault v1.7.0"
-    MakerVault includes a separate **MakerVault Slicer** container with native **OrcaSlicer, Creality Print and Bambu Studio** integrations. Each engine is installed and verified separately; the common interface supports engine-native profiles, build-plate preparation, material/colour assignment, supported painting and G-code review. The same release retains private G-code storage and confirmed printer submission, MakerTags, connected terminal features, printer monitoring, workshop inventory and project management.
+!!! info "MakerVault v1.7.3"
+    MakerVault v1.7.3 includes the separate **MakerVault Slicer** container with four native engines: **OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer**. Each engine is installed and verified separately; the common interface supports engine-native profiles, build-plate preparation, material/colour assignment, supported painting and G-code review. The same release retains private G-code storage and confirmed printer submission, MakerTags, connected terminal features, printer monitoring, workshop inventory and project management.
 
 ## MakerVault Slicer
+
+**New in v1.7.3:** [See the v1.7.3 release guide](v1-7-3.md) for larger model plates, complete large-G-code streaming and mobile retry, external slicer 3MF geometry imports, source-geometry thumbnails, updated engine lifecycle and PrusaSlicer.
+
+**PrusaSlicer v1.7.3:** The [Prusa integration PR #213](https://github.com/gavrd7/MakerVault/pull/213) adds verified native PrusaSlicer 2.9.7 support with MMU, XL and INDX tool mapping in the same desktop/mobile workbench. Native 2.9.7 limitations and physical printer qualification boundaries remain documented.
 
 The dedicated [MakerVault Slicer guide](slicer/index.md) covers [installation](slicer/installation.md) using the single `docker-compose.yml` file without extra profiles, [engine and profile management](slicer/engines.md), [painting and slicing](slicer/workbench.md), and [troubleshooting](slicer/troubleshooting.md). Native engine output and compatible printer firmware still require review before a physical print.
 
