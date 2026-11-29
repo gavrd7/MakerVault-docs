@@ -43,7 +43,7 @@ You can use the shared paint, model-selection, modifier, support-enforcer, seam 
 
 ## External 3MF projects, dense plates and complete previews in v1.7.3
 
-The improvements in [the v1.7.3 release guide](../post-v1-7-2.md) include:
+The improvements in [the v1.7.3 release guide](../v1-7-3.md) include:
 
 - **Open project (.3mf)** accepts both MakerVault-saved projects and supported 3MF files created in other slicers. MakerVault projects preserve their saved editable data; **foreign projects import geometry into one new plate only**, with an explicit notice that original manufacturer profiles, painting, multiple plate/part editability and slicer settings were not reconstructed. Recheck all settings before slicing.
 - **Dense/mixed plates** can admit up to 200 instances, while retaining source and combined geometry, memory, CPU, and native engine limits. This is not unlimited bed capacity; verify each position and result. Ordinary Creality **single-material** multi-model slicing uses placed STL without modifying CFS/paint/modifier routes.
