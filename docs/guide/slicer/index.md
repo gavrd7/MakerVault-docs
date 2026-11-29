@@ -1,6 +1,6 @@
 # MakerVault Slicer
 
-**MakerVault v1.7.0 includes the integrated MakerVault Slicer**, a browser-based preparation, painting, native slicing and G-code review workspace. Supported native engine integrations are **OrcaSlicer**, **Creality Print** and **Bambu Studio**. Their executables are installed and verified individually in the combined slicer container rather than bundled into the MakerVault web application.
+**MakerVault v1.7.0 includes the integrated MakerVault Slicer**, a browser-based preparation, painting, native slicing and G-code review workspace. That baseline ships **OrcaSlicer**, **Creality Print** and **Bambu Studio**. **PrusaSlicer** is added through [MakerVault PR #213](https://github.com/gavrd7/MakerVault/pull/213), for versions released with that PR; it is not already in v1.7.0. Their executables are installed and verified individually in the combined slicer container rather than bundled into the MakerVault web application.
 
 The slicer runs in its own container as part of the standard four-container deployment. All existing model, filament/spool, G-code Library, live printer monitoring and explicit printer-submission features remain usable without it.
 
@@ -18,6 +18,8 @@ The main [3D Printing guide](../using/printing.md) explains printer and filament
 ## Native engines and physical printing
 
 The same workbench supports different installed engines, but each uses **its own native machine, filament and process profiles**. Choosing a printer brand does not lock you to that manufacturer's slicing engine. Imported presets must match the selected engine/version, nozzle, topology and printer firmware.
+
+**PrusaSlicer (PR #213)** uses an independently installed verified Linux native runtime and the existing desktop/mobile toolset, not a separate browser slicer or modified desktop AppImage. Native PrusaSlicer 2.9.7 acceptance includes MMU colour/tower operations, independent XL and INDX-compatible heads, per-model logical tools, signed surface painting, typed modifiers/cavities and compatible support, seam, fuzzy and variable-layer behaviours. The MMU multi-material + object-local variable-layer combination is a verified 2.9.7 incompatibility and remains blocked rather than being silently ignored. Read the [Prusa material and tool guide](engines.md#prusa-mmu-xl-and-indx-native-materials).
 
 Real executable regression tests validate selected capabilities. Bambu Studio 02.09.01.70, for example, has tests for material/tool deposition, painted facets, support-enforcer extrusion, seam/fuzzy effects, selected variable-layer bands, flush-volume multipliers and prime-tower placement. Other engine capabilities and printer topologies vary. These tests do not prove every profile or physical printer will print successfully.
 
