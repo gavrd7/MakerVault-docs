@@ -45,7 +45,7 @@ Installed native engine binaries and their registry persist in the separate engi
 
 ## Upgrading to v1.7.3
 
-The [v1.7.3 release guide](../post-v1-7-2.md) covers included improvements to large plates, Creality single-filament multi-model slicing, lossless mobile G-code preview, external 3MF imports, source-derived thumbnails, native engine management and PrusaSlicer 2.9.7. Use matching **v1.7.3 application and slicer images**. Preserve `.env`, database, encryption keys, media and engine store, and verify native engine version/profile matches after updating.
+The [v1.7.3 release guide](../v1-7-3.md) covers included improvements to large plates, Creality single-filament multi-model slicing, lossless mobile G-code preview, external 3MF imports, source-derived thumbnails, native engine management and PrusaSlicer 2.9.7. Use matching **v1.7.3 application and slicer images**. Preserve `.env`, database, encryption keys, media and engine store, and verify native engine version/profile matches after updating.
 
 ## Check the result
 
