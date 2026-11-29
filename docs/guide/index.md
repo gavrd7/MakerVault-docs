@@ -15,7 +15,7 @@ Learn to install MakerVault, record what you own and bring your projects, files 
 
 ## MakerVault Slicer
 
-**New in v1.7.3:** [See the v1.7.3 release guide](post-v1-7-2.md) for larger model plates, complete large-G-code streaming and mobile retry, external slicer 3MF geometry imports, source-geometry thumbnails, updated engine lifecycle and PrusaSlicer.
+**New in v1.7.3:** [See the v1.7.3 release guide](v1-7-3.md) for larger model plates, complete large-G-code streaming and mobile retry, external slicer 3MF geometry imports, source-geometry thumbnails, updated engine lifecycle and PrusaSlicer.
 
 **PrusaSlicer v1.7.3:** The [Prusa integration PR #213](https://github.com/gavrd7/MakerVault/pull/213) adds verified native PrusaSlicer 2.9.7 support with MMU, XL and INDX tool mapping in the same desktop/mobile workbench. Native 2.9.7 limitations and physical printer qualification boundaries remain documented.
 
