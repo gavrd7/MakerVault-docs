@@ -11,6 +11,10 @@
 
 A file can remain standalone. Attach or detach a project later without uploading another copy. Model files can also be linked to model revisions.
 
+## Full-detail large G-code preview (after v1.7.2)
+
+Once the release containing [PR #208](https://github.com/gavrd7/MakerVault/pull/208) is installed, large plain-text G-code is indexed in complete streamed layer batches, instead of limiting all displayed paths to the first 32 MiB or a fixed global number of moves. The 3D toolpath remains geometrically detailed; the viewer may choose line drawing on large sources to reduce GPU memory. On a slow/unstable iPhone browser, choose **Retry remaining layers** to resume an interrupted load without losing finished layers. Check the full layer count before relying on the preview. This is viewing only: no G-code modifications, reslicing or printer submission occurs. [Post-release guide](../post-v1-7-2.md).
+
 ## G-code library and XY inspection
 
 Plain-text `.gcode` is a first-class Files asset. Upload it standalone or link it to a project and model revision. The **G-code viewer** offers bounded code source, machine/filament metadata where available, and top-down XY path samples. Save supported, complete edited text as a **new version**, not an overwrite. The preview is not a slicer or full simulator, and binary `.bgcode` is unsupported by the editor.
