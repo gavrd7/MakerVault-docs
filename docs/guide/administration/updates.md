@@ -25,7 +25,7 @@ sudo docker compose logs --tail=100 makervault
 If you pin `MAKERVAULT_IMAGE` in `.env`, change that value to the release you intend to run before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.2
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.3
 ```
 
 ## Upgrading with MakerVault Slicer
@@ -43,9 +43,9 @@ Installed native engine binaries and their registry persist in the separate engi
 
 **Older staging deployments:** the previous Compose overlays are retired. Before upgrading, identify your existing private `.env`, any `.slicer-staging.env`, Docker volumes and installed engine identities. Preserve everything and verify the combined release image and permissions before removing legacy services. Do not run `docker compose down -v`: it can erase database, media, keys and slicer engine storage.
 
-## Changes since the latest tagged v1.7.2 release
+## Upgrading to v1.7.3
 
-The [post-v1.7.2 slicer changes](../post-v1-7-2.md) describe merged but **as yet unreleased** improvements to large plates, Creality single-filament multi-model slicing, lossless mobile G-code preview, external 3MF project geometry imports, source-derived thumbnails and native engine management. Confirm that the relevant **new app and slicer image tags actually exist** before expecting these capabilities; do not install a main-branch source description as though it were a published release. Preserve `.env`, database, encryption keys, media and engine store, and verify native engine version/profile matches after updating.
+The [v1.7.3 release guide](../post-v1-7-2.md) covers included improvements to large plates, Creality single-filament multi-model slicing, lossless mobile G-code preview, external 3MF imports, source-derived thumbnails, native engine management and PrusaSlicer 2.9.7. Use matching **v1.7.3 application and slicer images**. Preserve `.env`, database, encryption keys, media and engine store, and verify native engine version/profile matches after updating.
 
 ## Check the result
 
