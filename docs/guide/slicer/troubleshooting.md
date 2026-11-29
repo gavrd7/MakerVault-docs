@@ -39,7 +39,7 @@ When reporting a problem, include the MakerVault version/commit, exact slicer en
 
 ## v1.7.3 slicer troubleshooting
 
-The shared features in [the v1.7.3 release guide](../post-v1-7-2.md) include external 3MF **Open project**, source-geometry thumbnails and large-preview resume. Use matching v1.7.3 application/slicer images and verify existing engine installations after upgrading.
+The shared features in [the v1.7.3 release guide](../v1-7-3.md) include external 3MF **Open project**, source-geometry thumbnails and large-preview resume. Use matching v1.7.3 application/slicer images and verify existing engine installations after upgrading.
 
 Dense-plate validation can still fail on actual model meshes, source/plate triangle limits, CPU, worker time or native engine constraints. A **200-model** editor limit is not an unlimited resource budget. For slow previews, distinguish a successful slice from a partially loaded toolpath. For mismatched colours, distinguish display-only thumbnails from actual native tool slots and filament presets.
 
