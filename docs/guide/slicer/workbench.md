@@ -1,6 +1,6 @@
 # Prepare, paint and slice models
 
-The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print and Bambu Studio** share the main workflow while retaining their own profile and capability restrictions.
+The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print and Bambu Studio** share the original v1.7.0 workflow. **PrusaSlicer**, available with the release containing [MakerVault PR #213](https://github.com/gavrd7/MakerVault/pull/213), uses exactly that shared desktop/mobile workbench, with native profiles and topology-specific restrictions.
 
 ## From a model to G-code
 
@@ -32,6 +32,14 @@ Painting is a change to the native project's material/process data, not merely t
 Support-enforcer and blocker regions, seams, fuzzy skin and variable heights are supported **only where the selected native engine honours them**. Make sure a requested change has affected the generated G-code rather than judging only by visible UI colours. MakerVault rejects selected native output mismatches where verified audits exist.
 
 Physical spool records in MakerVault are separate from the engine's material presets. A spool suggestion does not automatically map a Creality CFS, Bambu AMS or other printer material slot, start a print or reduce stock.
+
+## Prusa multicolour, support and variable layers
+
+When PrusaSlicer is installed, select your **MMU** or independent **XL/INDX** printer profile first. The engine manager and official profile browser use the active installed engine version; the tool list then follows the printer's reported native logical tool count. Assign compatible filament presets to all used tools, not just a display swatch or spool name. A Prusa MMU colour job needs a verified purge tower, while XL/INDX independent heads are not MMU material changers.
+
+You can use the shared paint, model-selection, modifier, support-enforcer, seam and fuzzy tools for the native Prusa behaviours covered by the selected engine version/profile. Verified PrusaSlicer 2.9.7 projects include multiple independently painted models, multi-swatch regions, signed modifier/cavity effects and compatible concurrent colour/support/seam/fuzzy requests. Native G-code deposition is checked; unsupported combinations return an explicit error rather than quietly omitting an operation.
+
+**Important restriction:** PrusaSlicer 2.9.7's native MMU multi-material execution does not produce valid G-code for object-local variable-layer-height requests. Use compatible fixed layers for MMU multicolour, or choose a supported independent-toolhead or single-material route when variable layers are required. Physical printer start and PrusaLink acknowledgements still require a compatible adapter, explicit confirmation and real hardware evidence.
 
 ## G-code inspection and printing
 
