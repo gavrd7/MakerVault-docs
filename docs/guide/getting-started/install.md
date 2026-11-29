@@ -126,7 +126,7 @@ Press **Ctrl+C** to stop following logs; this does not stop MakerVault.
 
 ### MakerVault Slicer is included
 
-The normal installation starts **four separate containers**: MakerVault, `makervault-slicer`, PostgreSQL and Redis. Docker Compose uses the single `docker-compose.yml`, downloads the application and slicer images from GHCR, and connects the services to one Docker network. PostgreSQL, Redis and the slicer have **no published host ports**.
+The normal installation starts **four separate containers**: MakerVault, `makervault-slicer`, PostgreSQL and Redis. The slicer **service**, **container** and **image** share the `makervault-slicer` name; the legacy `slicer-worker` hostname remains a Docker-network alias for compatible older clients. Docker Compose uses the single `docker-compose.yml`, downloads the application and slicer images from GHCR, and connects the services to one Docker network. PostgreSQL, Redis and the slicer have **no published host ports**.
 
 Set distinct private worker and installer tokens in `.env`. The slicer image containing the storage migration prepares ordinary root-owned bind mounts and named volumes at startup; the stack has exactly four services. Use [the separate slicer guide](../slicer/installation.md) to install and select your native engine.
 
