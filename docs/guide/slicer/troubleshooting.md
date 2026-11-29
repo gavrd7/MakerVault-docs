@@ -8,7 +8,10 @@ MakerVault's Model Library, printer monitoring and G-code management work withou
 | **Slicer service unavailable** | Container health, private network, installer/worker tokens, immutable image identity and engine registry |
 | **Engine missing / Install failed** | Exact native engine version, approved source and SHA-256; installer UID's access to persistent engine storage |
 | **No compatible profiles** | Engine/version match, machine/nozzle topology, native parent dependencies and profile source |
-| **Model invalid / Slice rejected** | Mesh and 3MF integrity, material assignments, native settings and bounded model limits |
+| **Model invalid / Slice rejected** | Mesh and 3MF integrity, material assignments, native settings and bounded model limits; 200 instances is a maximum admission count, **not** a guarantee a full complex plate will slice |
+| **External 3MF project lost its slicer settings** | The post-v1.7.2 external project fallback imports geometry only into one new plate; original manufacturer profiles, paint and editable multi-plate structures must be reapplied |
+| **Large preview stopped partway on mobile** | For a release containing PR #208, choose **Retry remaining layers** and check the total layer count; preserve all original toolpaths rather than reslicing or accepting a truncated view |
+| **Thumbnail wrong colour / missing cavity** | Confirm source geometry is watertight and a release includes PR #216; check the actual assigned loaded filament slot, linked spool, saved swatch and any thumbnail-only override. Display colour never changes physical tool mapping |
 | **Paint not reflected in G-code** | Actual native binary capabilities, selected facet/support/seam/fuzzy settings and tool assignments; visual paint alone is not proof |
 | **Unexpected variable layers** | Real G-code Z increments versus requested heights; Prusa 2.9.7 MMU multi-material + object-local variable-layer requests are explicitly incompatible and must not be forced through |
 | **Prusa tool/colour mismatch** | Confirm the installed Prusa release, profile-derived MMU versus XL/INDX tool count, independent native filament assignments and source-painted regions; preview-only colour overrides do not select hardware tools |
@@ -33,6 +36,12 @@ These checks do not start a print. Do not disable identity checks, grant the web
 If upgrading from earlier staging/development releases, the old multiple Compose overlays have been retired. Review your private `.env`, former `.slicer-staging.env`, installed engine volume and custom Compose settings before switching. The [single-Compose installation guide](installation.md) and [MakerVault update guide](../administration/updates.md) explain the migration safety boundaries.
 
 When reporting a problem, include the MakerVault version/commit, exact slicer engine/version, printer model/topology, non-secret worker diagnostics and what native G-code did or did not contain. Redact accounts, file names, host addresses and tokens.
+
+## Post-v1.7.2 slicer troubleshooting
+
+The merged shared changes described in [the release-transition guide](../post-v1-7-2.md) are not installed automatically on existing v1.7.2 images. Confirm that a later published application/slicer pair was installed before expecting external 3MF **Open project**, source-geometry thumbnail repair or large-preview resume.
+
+Dense-plate validation can still fail on actual model meshes, source/plate triangle limits, CPU, worker time or native engine constraints. A **200-model** editor limit is not an unlimited resource budget. For slow previews, distinguish a successful slice from a partially loaded toolpath. For mismatched colours, distinguish display-only thumbnails from actual native tool slots and filament presets.
 
 ## PrusaSlicer diagnostic checklist
 
