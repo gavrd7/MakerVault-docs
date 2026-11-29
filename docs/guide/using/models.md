@@ -37,11 +37,11 @@ The Model Intelligence panel can show dimensions, triangle/vertex counts, surfac
 
 The Model Library analyses geometry locally; the separate **MakerVault Slicer** workspace generates G-code using an installed verified native engine. The viewer does not slice, repair geometry or certify a physical print. Confirm scale, orientation, support, materials and firmware settings using the [slicer guide](../slicer/index.md).
 
-## Open a 3MF created in another slicer (after v1.7.2)
+## Open a 3MF created in another slicer (v1.7.3)
 
-A valid 3MF from another slicer may contain geometry even though it is **not** a MakerVault saved-project 3MF. In an application release including [PR #215](https://github.com/gavrd7/MakerVault/pull/215), selecting **Open project (.3mf)** attempts a safe geometry-only import into a **new single-plate** MakerVault workspace, using the same bounded conversion as **Add model**. The interface tells you that original manufacturer printer/process/filament profiles, native paint and editable multi-part or multiple-plate structure were not restored. Choose profiles and validate tool assignments again before slicing.
+A valid 3MF from another slicer may contain geometry even though it is **not** a MakerVault saved-project 3MF. In v1.7.3, which includes [PR #215](https://github.com/gavrd7/MakerVault/pull/215), selecting **Open project (.3mf)** attempts a safe geometry-only import into a **new single-plate** MakerVault workspace, using the same bounded conversion as **Add model**. The interface tells you that original manufacturer printer/process/filament profiles, native paint and editable multi-part or multiple-plate structure were not restored. Choose profiles and validate tool assignments again before slicing.
 
-MakerVault-created project 3MFs still round-trip their stored project settings. Invalid or unsafe archives must be rejected, not automatically interpreted as a foreign project. The fallback is **not present in v1.7.2**; see [merged post-release changes](../post-v1-7-2.md).
+MakerVault-created project 3MFs still round-trip their stored project settings. Invalid or unsafe archives must be rejected, not automatically interpreted as a foreign project. This geometry-only fallback is included in **v1.7.3**; see [the release guidance](../post-v1-7-2.md).
 
 ## Saved 3MF settings
 
