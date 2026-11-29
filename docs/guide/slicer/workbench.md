@@ -41,6 +41,15 @@ You can use the shared paint, model-selection, modifier, support-enforcer, seam 
 
 **Important restriction:** PrusaSlicer 2.9.7's native MMU multi-material execution does not produce valid G-code for object-local variable-layer-height requests. Use compatible fixed layers for MMU multicolour, or choose a supported independent-toolhead or single-material route when variable layers are required. Physical printer start and PrusaLink acknowledgements still require a compatible adapter, explicit confirmation and real hardware evidence.
 
+## External 3MF projects, dense plates and complete previews (after v1.7.2)
+
+The changes in [the post-v1.7.2 guide](../post-v1-7-2.md) apply only after installing the release that includes them:
+
+- **Open project (.3mf)** accepts both MakerVault-saved projects and supported 3MF files created in other slicers. MakerVault projects preserve their saved editable data; **foreign projects import geometry into one new plate only**, with an explicit notice that original manufacturer profiles, painting, multiple plate/part editability and slicer settings were not reconstructed. Recheck all settings before slicing.
+- **Dense/mixed plates** can admit up to 200 instances, while retaining source and combined geometry, memory, CPU, and native engine limits. This is not unlimited bed capacity; verify each position and result. Ordinary Creality **single-material** multi-model slicing uses placed STL without modifying CFS/paint/modifier routes.
+- **Large G-code layer viewing** streams complete file layers losslessly and retains original moves. If a mobile request fails, select **Retry remaining layers** to continue loading, rather than reslicing or accepting a partial 70-of-240-layer view.
+- **Thumbnail appearance** is generated from source geometry where possible, preserving true cavities, negative cuts and surface paint. The displayed colour favours physically loaded filament slots, then linked spools and saved/native swatches; a manual override affects the thumbnail **only**, not real printer tools or material settings.
+
 ## G-code inspection and printing
 
 The G-code viewer shows supported estimates and comments, including generated filament use, printer/profile hints and, where present, actual versus profile-only temperature evidence. Preview analysis is bounded; it is not a full hardware simulation or guarantee of safe print-start G-code.
