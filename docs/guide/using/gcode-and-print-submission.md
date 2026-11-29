@@ -26,7 +26,7 @@ See [Creality LAN integration](../integrations/creality.md) and [printer adapter
 
 ## Large G-code preview on mobile (v1.7.3)
 
-MakerVault **v1.7.3**, including [PR #208](https://github.com/gavrd7/MakerVault/pull/208), streams full-detail layers of large saved plain-text G-code, including sources above the previous 32 MiB in-memory preview bound. Loading is still bounded by memory, time and individual-layer density. **Retry remaining layers** continues an interrupted mobile preview from finished batches; it does not change G-code, send a print command or skip remaining geometry. Check that all declared layers have loaded before judging the print. See [the v1.7.3 release guide](../post-v1-7-2.md).
+MakerVault **v1.7.3**, including [PR #208](https://github.com/gavrd7/MakerVault/pull/208), streams full-detail layers of large saved plain-text G-code, including sources above the previous 32 MiB in-memory preview bound. Loading is still bounded by memory, time and individual-layer density. **Retry remaining layers** continues an interrupted mobile preview from finished batches; it does not change G-code, send a print command or skip remaining geometry. Check that all declared layers have loaded before judging the print. See [the v1.7.3 release guide](../v1-7-3.md).
 
 ## Start print / G-code
 
