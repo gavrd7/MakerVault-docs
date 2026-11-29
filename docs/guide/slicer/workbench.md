@@ -1,6 +1,6 @@
 # Prepare, paint and slice models
 
-The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print and Bambu Studio** share the original v1.7.0 workflow. **PrusaSlicer**, available with the release containing [MakerVault PR #213](https://github.com/gavrd7/MakerVault/pull/213), uses exactly that shared desktop/mobile workbench, with native profiles and topology-specific restrictions.
+The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer** share the same desktop/mobile workbench in **MakerVault v1.7.3**, with each engine retaining its own native profiles and topology-specific restrictions.
 
 ## From a model to G-code
 
@@ -41,9 +41,9 @@ You can use the shared paint, model-selection, modifier, support-enforcer, seam 
 
 **Important restriction:** PrusaSlicer 2.9.7's native MMU multi-material execution does not produce valid G-code for object-local variable-layer-height requests. Use compatible fixed layers for MMU multicolour, or choose a supported independent-toolhead or single-material route when variable layers are required. Physical printer start and PrusaLink acknowledgements still require a compatible adapter, explicit confirmation and real hardware evidence.
 
-## External 3MF projects, dense plates and complete previews (after v1.7.2)
+## External 3MF projects, dense plates and complete previews in v1.7.3
 
-The changes in [the post-v1.7.2 guide](../post-v1-7-2.md) apply only after installing the release that includes them:
+The improvements in [the v1.7.3 release guide](../post-v1-7-2.md) include:
 
 - **Open project (.3mf)** accepts both MakerVault-saved projects and supported 3MF files created in other slicers. MakerVault projects preserve their saved editable data; **foreign projects import geometry into one new plate only**, with an explicit notice that original manufacturer profiles, painting, multiple plate/part editability and slicer settings were not reconstructed. Recheck all settings before slicing.
 - **Dense/mixed plates** can admit up to 200 instances, while retaining source and combined geometry, memory, CPU, and native engine limits. This is not unlimited bed capacity; verify each position and result. Ordinary Creality **single-material** multi-model slicing uses placed STL without modifying CFS/paint/modifier routes.
