@@ -48,6 +48,8 @@ MakerVault uses **one Docker Compose file** and published container images. Each
 
 For a new Linux installation, follow the [step-by-step installation guide](docs/guide/getting-started/install.md), then [configure your server](docs/guide/getting-started/environment.md) and complete the first-run wizard. For a Windows host, use the [Docker Desktop / WSL2 guide](docs/guide/getting-started/windows.md).
 
+**Since the tagged v1.7.2 release:** [This post-v1.7.2 update guide](docs/guide/post-v1-7-2.md) documents the already-merged application fixes for fuller build plates, large-G-code review, external 3MF geometry import, thumbnail accuracy/filament colours and dynamic engine versions. They require a later published application release and are not retroactive v1.7.2 capabilities.
+
 The [MakerVault Slicer guide](https://gavrd7.github.io/MakerVault-docs/slicer/) has its own section alongside the main user guide, including engine setup, profiles, painting and G-code review.
 
 The following chapters explain specific tasks in more detail:
