@@ -32,6 +32,10 @@ MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.3
 
 The standard `docker-compose.yml` includes four long-running services: MakerVault, its separate slicer container, PostgreSQL and Redis. No local builds, extra Compose files or profiles are needed.
 
+**Compose service names are user-configurable.** The example Compose file now calls the service `makervault-slicer` to match the image and existing container name. **There is no required migration for existing installations:** a private Compose file using `slicer-worker` can continue using that key and its existing URLs indefinitely. The new example retains the legacy `slicer-worker` Docker-network alias, and the image, ports, credentials and persistent engine-store mount do not change.
+
+**Only if you choose to adopt the renamed example:** Docker Compose will treat the renamed key as a different service, which can conflict with the existing `container_name: makervault-slicer`. After finishing active slicing jobs, run `docker rm -f makervault-slicer` once and then `docker compose up -d --remove-orphans`. This recreates a container, **not** the named volume or `SLICER_ENGINE_STORAGE` bind mount; no database, keys or model data are deleted. Continue to avoid `docker compose down -v`. Log commands must use the service name **in your own Compose file** (`docker compose logs makervault-slicer` for the new example, or `docker compose logs slicer-worker` for an unchanged older file).
+
 ```bash
 sudo docker compose config --quiet
 sudo docker compose pull
@@ -39,7 +43,7 @@ sudo docker compose up -d
 sudo docker compose ps
 ```
 
-Installed native engine binaries and their registry persist in the separate engine-store named volume or bind mount. The image containing the storage migration prepares ordinary root-owned mounts without Compose changes; compliant installer-owned stores are retained. Check `docker compose logs slicer-worker` if the filesystem rejects migration. Never delete engine storage to resolve permissions. Updating the application does not automatically change active native engine versions. The engine manager discovers compatible releases, verifies downloads, switches retained versions and explicitly uninstalls engines. Official profile search follows the active engine version selected by the installer. OrcaSlicer's reviewed custom build and independently published Prusa Linux runtimes retain their own integrity checks.
+Installed native engine binaries and their registry persist in the separate engine-store named volume or bind mount. The image containing the storage migration prepares ordinary root-owned mounts without Compose changes; compliant installer-owned stores are retained. Check `docker compose logs makervault-slicer` if the filesystem rejects migration. Never delete engine storage to resolve permissions. Updating the application does not automatically change active native engine versions. The engine manager discovers compatible releases, verifies downloads, switches retained versions and explicitly uninstalls engines. Official profile search follows the active engine version selected by the installer. OrcaSlicer's reviewed custom build and independently published Prusa Linux runtimes retain their own integrity checks.
 
 **Older staging deployments:** the previous Compose overlays are retired. Before upgrading, identify your existing private `.env`, any `.slicer-staging.env`, Docker volumes and installed engine identities. Preserve everything and verify the combined release image and permissions before removing legacy services. Do not run `docker compose down -v`: it can erase database, media, keys and slicer engine storage.
 

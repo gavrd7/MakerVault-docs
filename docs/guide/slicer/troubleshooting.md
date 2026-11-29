@@ -28,7 +28,8 @@ On the host in the MakerVault deployment directory:
 ```bash
 sudo docker compose config --quiet
 sudo docker compose ps
-sudo docker compose logs --tail=100 slicer-worker
+sudo docker compose logs --tail=100 makervault-slicer
+# For an unchanged older Compose file, use: sudo docker compose logs --tail=100 slicer-worker
 ```
 
 These checks do not start a print. Do not disable identity checks, grant the web app Docker-socket access, use a sample worker image as if it were approved, or run `docker compose down -v` to troubleshoot.
@@ -53,4 +54,4 @@ The profile browser reads the active installed engine version from the installer
 
 ## Engine-store startup permissions
 
-Check `docker compose logs slicer-worker`. The image containing the storage migration prepares ordinary root-owned stores automatically; unrelated owners, unsafe write modes, extended ACLs and filesystems that refuse POSIX group changes require review. Keep the engine data and avoid recursive permission changes or `down -v`.
+Check `docker compose logs makervault-slicer`. The image containing the storage migration prepares ordinary root-owned stores automatically; unrelated owners, unsafe write modes, extended ACLs and filesystems that refuse POSIX group changes require review. Keep the engine data and avoid recursive permission changes or `down -v`.
