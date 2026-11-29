@@ -1,6 +1,6 @@
 # Slicing engines and native profiles
 
-MakerVault integrates **OrcaSlicer**, **Creality Print** and **Bambu Studio**, with **PrusaSlicer** integration being completed in the companion Prusa feature release. Each engine is an independently installed native executable with its own version, source-verified integrity hashes, machine presets, processes and filament presets. Choosing a printer brand never forces a particular engine.
+The v1.7.0 release integrates **OrcaSlicer**, **Creality Print** and **Bambu Studio**. **PrusaSlicer 2.9.7** integration has completed native acceptance in [MakerVault PR #213](https://github.com/gavrd7/MakerVault/pull/213) and is available with the application release that merges it, not on v1.7.0 installations. Each engine is an independently installed native executable with its own version, source-verified integrity hashes, machine presets, processes and filament presets. Choosing a printer brand never forces a particular engine.
 
 ## Engine lifecycle
 
@@ -32,6 +32,18 @@ Supported settings can include object/region colour assignment, support painting
 Bambu Studio **02.09.01.70** has executable tests proving two-tool model deposition, facet painting, support-enforcer extrusion, seam/fuzzy changes, selected 0.10/0.15 mm layer-height bands, directional flush multipliers and prime-tower placement. The native binary silently clamped one 0.30 mm request; MakerVault rejects that mismatch rather than claiming success. Tests are not blanket printer compatibility certification.
 
 Creality Print has known successful maintainer-tested multi-colour prints on specified hardware. Flushing output and material mapping still require physical-printer review. Multi-nozzle and independent-toolhead workflows are not interchangeable with a single-nozzle CFS/AMS configuration.
+
+## Prusa MMU, XL and INDX native materials
+
+After installing PrusaSlicer using the common engine manager, choose a **native Prusa printer profile** with the correct nozzle size and tool topology. Use the same workbench on desktop and mobile; MakerVault maps its existing controls to native Prusa 3MF geometry, printer/process/filament INI settings and verified offline CLI slicing. There is no separate Prusa browser editor, independent app build or extra container to deploy.
+
+1. **MMU / single-nozzle material changer:** Assign a native filament profile to each *logical* material tool, including the base tool and every alternate colour. The selected verified MMU profile controls available native tools. A real MMU multicolour job uses an audited purge/prime tower and authenticates per-tool extrusion; do not equate a logical tool index with a physically loaded slot or use the presence of a coloured preview as proof of a material change.
+2. **Prusa XL / INDX / independent toolheads:** Select an independent-head printer profile and assign each actual native head's filament and compatible process. The available tool count comes from that profile (including verified XL and eight-head INDX-style combinations), not from a four-colour UI limit. An independent-head print must not inherit an MMU-only wipe tower.
+3. **Model-local painting:** Colour selected full or partial surfaces using the existing MakerVault paint controls. Individually painted models may use different tool selections; supported multi-swatch signed surface regions, multiple models, typed infill modifiers, negative volumes, selected seam/support/fuzzy paint and per-object settings are transmitted through native Prusa geometry and checked against generated moving-extrusion G-code.
+4. **Variable layers:** Verified independent-head and ordinary single-material model-local height bands remain supported. **PrusaSlicer 2.9.7 cannot generate usable multi-material MMU G-code for a request combining MMU materials and object-local variable-layer bands.** MakerVault rejects that specific combination; switch to a compatible topology/engine or remove that request, rather than accepting altered G-code.
+5. **Preview and submit:** Inspect the native G-code, filament/tool changes and estimated print details before saving or dispatching. Real-world PrusaLink printing, start acknowledgements and firmware-specific tool pickup require compatible physical printer validation; offline tests cannot prove a printer started.
+
+The renderer uses source geometry for library thumbnails, while any user-selected display-only filament colour is separate from native tool assignment. Machine/filament presets are **engine- and version-specific**; do not import Orca, Creality or Bambu process settings as if they were Prusa profiles. New Prusa native engine versions must pass their own verified installation and slicing acceptance and do not inherit automatic certification from the pinned 2.9.7 tests.
 
 For daily work, see [Prepare, paint and slice](workbench.md). For missing profiles or rejected jobs, see [Troubleshooting](troubleshooting.md).
 
