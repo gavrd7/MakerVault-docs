@@ -43,6 +43,10 @@ Installed native engine binaries and their registry persist in the separate engi
 
 **Older staging deployments:** the previous Compose overlays are retired. Before upgrading, identify your existing private `.env`, any `.slicer-staging.env`, Docker volumes and installed engine identities. Preserve everything and verify the combined release image and permissions before removing legacy services. Do not run `docker compose down -v`: it can erase database, media, keys and slicer engine storage.
 
+## Changes since the latest tagged v1.7.2 release
+
+The [post-v1.7.2 slicer changes](../post-v1-7-2.md) describe merged but **as yet unreleased** improvements to large plates, Creality single-filament multi-model slicing, lossless mobile G-code preview, external 3MF project geometry imports, source-derived thumbnails and native engine management. Confirm that the relevant **new app and slicer image tags actually exist** before expecting these capabilities; do not install a main-branch source description as though it were a published release. Preserve `.env`, database, encryption keys, media and engine store, and verify native engine version/profile matches after updating.
+
 ## Check the result
 
 Sign in, confirm the version, open a project, download a private file and inspect integrations.
