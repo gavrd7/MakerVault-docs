@@ -54,7 +54,7 @@ extra_javascript:
   - assets/guide-search.js
 extra:
   generator: false
-copyright: MakerVault · v1.7.2 release baseline; post-release work marked separately
+copyright: MakerVault · Guide for v1.7.3
 nav:
   - Welcome: index.md
   - Getting started:
@@ -65,7 +65,7 @@ nav:
       - Choose your storage: getting-started/storage.md
       - First sign-in: getting-started/first-sign-in.md
       - Guided newcomer workflow: getting-started/first-project.md
-  - Changes since v1.7.2: post-v1-7-2.md
+  - What's new in v1.7.3: post-v1-7-2.md
   - MakerVault Slicer:
       - Overview: slicer/index.md
       - Install and manage the slicer: slicer/installation.md
