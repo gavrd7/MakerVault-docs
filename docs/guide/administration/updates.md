@@ -25,7 +25,7 @@ sudo docker compose logs --tail=100 makervault
 If you pin `MAKERVAULT_IMAGE` in `.env`, change that value to the release you intend to run before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.0
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.2
 ```
 
 ## Upgrading with MakerVault Slicer
