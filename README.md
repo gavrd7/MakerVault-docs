@@ -5,7 +5,7 @@
 <h1 align="center">MakerVault User Guide</h1>
 
 <p align="center">
-  The user guide for <strong>MakerVault v1.7.2</strong>, with clearly identified changes merged after that release — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
+  The user guide for <strong>MakerVault v1.7.3</strong> — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
 </p>
 
 <p align="center">
@@ -33,12 +33,12 @@ You can manage electronic boards and components, create projects and bills of ma
 | --- | --- |
 | **Projects and electronics** | Organise projects, boards, components, physical inventory, BOM allocations, technical files and wiring diagrams. |
 | **3D printing** | Manage printers, filament, physical/reusable spools, models, print history and printed parts. Monitor supported printers and camera feeds. |
-| **MakerVault Slicer** | Prepare STL/3MF models with independently installed **OrcaSlicer, Creality Print or Bambu Studio**, plus **PrusaSlicer with its integration release (MakerVault PR #213)**. Use compatible native profiles, object settings, multi-tool painting, modifiers, supports and engine-specific tools, then review G-code before printing. |
+| **MakerVault Slicer** | Prepare STL/3MF models with independently installed **OrcaSlicer, Creality Print or Bambu Studio**, and **PrusaSlicer in MakerVault v1.7.3**. Use compatible native profiles, object settings, multi-tool painting, modifiers, supports and engine-specific tools, then review G-code before printing. |
 | **G-code Library** | Keep private G-code files, inspect their metadata and preview, browse supported printer files, and explicitly upload or start compatible jobs. |
 | **MakerTags and connected devices** | Generate QR/NFC identifiers, link physical items to records and use a paired RFID/NFC terminal for supported tag workflows. |
 | **Accounts and administration** | Manage users, permissions, secure sign-in options, HTTPS, integrations, storage, backups and restoration. |
 
-**PrusaSlicer availability:** PrusaSlicer 2.9.7 integration is verified in [MakerVault PR #213](https://github.com/gavrd7/MakerVault/pull/213), but does **not** ship retroactively with v1.7.0. The release that includes PR #213 enables Prusa through the existing engine installer and browser workbench; read the [Prusa/MMU/XL/INDX guidance](docs/guide/slicer/engines.md#prusa-mmu-xl-and-indx-native-materials) for tool mapping and validated restrictions.
+**PrusaSlicer availability:** MakerVault **v1.7.3 includes PrusaSlicer 2.9.7** through the existing native engine installer and shared desktop/mobile workbench, including native MMU/XL/INDX tool mapping; read the [Prusa/MMU/XL/INDX guidance](docs/guide/slicer/engines.md#prusa-mmu-xl-and-indx-native-materials) for tool mapping and validated restrictions.
 
 Native slicer-engine compatibility varies by engine, profile, printer and firmware. Slicing and printer submission are separate actions: MakerVault does not automatically start a print just because G-code was generated.
 
@@ -48,7 +48,7 @@ MakerVault uses **one Docker Compose file** and published container images. Each
 
 For a new Linux installation, follow the [step-by-step installation guide](docs/guide/getting-started/install.md), then [configure your server](docs/guide/getting-started/environment.md) and complete the first-run wizard. For a Windows host, use the [Docker Desktop / WSL2 guide](docs/guide/getting-started/windows.md).
 
-**Since the tagged v1.7.2 release:** [This post-v1.7.2 update guide](docs/guide/post-v1-7-2.md) documents the already-merged application fixes for fuller build plates, large-G-code review, external 3MF geometry import, thumbnail accuracy/filament colours and dynamic engine versions. They require a later published application release and are not retroactive v1.7.2 capabilities.
+**New in v1.7.3:** [Read the v1.7.3 release guide](docs/guide/post-v1-7-2.md) for fuller build plates, complete large-G-code review, external 3MF geometry imports, accurate thumbnails and physical filament colours, improved native engine management and PrusaSlicer integration.
 
 The [MakerVault Slicer guide](https://gavrd7.github.io/MakerVault-docs/slicer/) has its own section alongside the main user guide, including engine setup, profiles, painting and G-code review.
 
