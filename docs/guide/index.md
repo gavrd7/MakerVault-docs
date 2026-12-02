@@ -10,16 +10,12 @@ Learn to install MakerVault, record what you own and bring your projects, files 
 [MakerVault Slicer guide](slicer/index.md)
 </div>
 
-!!! info "MakerVault v1.7.3"
-    MakerVault v1.7.3 includes the separate **MakerVault Slicer** container with four native engines: **OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer**. Each engine is installed and verified separately; the common interface supports engine-native profiles, build-plate preparation, material/colour assignment, supported painting and G-code review. The same release retains private G-code storage and confirmed printer submission, MakerTags, connected terminal features, printer monitoring, workshop inventory and project management.
+!!! info "MakerVault Slicer"
+    MakerVault uses a separate `makervault-slicer` service with **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca and Elegoo Slicer**. The native engines are installed and verified separately. The shared workbench provides compatible printer, process and filament profiles, painting, model preparation, G-code review and explicit printer submission.
 
 ## MakerVault Slicer
 
-**New in v1.7.3:** [See the v1.7.3 release guide](v1-7-3.md) for larger model plates, complete large-G-code streaming and mobile retry, external slicer 3MF geometry imports, source-geometry thumbnails, updated engine lifecycle and PrusaSlicer.
-
-**PrusaSlicer v1.7.3:** The [Prusa integration PR #213](https://github.com/gavrd7/MakerVault/pull/213) adds verified native PrusaSlicer 2.9.7 support with MMU, XL and INDX tool mapping in the same desktop/mobile workbench. Native 2.9.7 limitations and physical printer qualification boundaries remain documented.
-
-The dedicated [MakerVault Slicer guide](slicer/index.md) covers [installation](slicer/installation.md) using the single `docker-compose.yml` file without extra profiles, [engine and profile management](slicer/engines.md), [painting and slicing](slicer/workbench.md), and [troubleshooting](slicer/troubleshooting.md). Native engine output and compatible printer firmware still require review before a physical print.
+Use the [Slicer guide](slicer/index.md) to [manage engines and native profiles](slicer/engines.md), [prepare and paint models](slicer/workbench.md), or [troubleshoot a job](slicer/troubleshooting.md). An active engine version determines its official profile catalogue, while recognised printers can preselect their native manufacturer/model. Importing or switching engines does not silently start a print or alter the printer's material database.
 
 ## G-code Library and printer submission
 
