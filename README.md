@@ -5,7 +5,7 @@
 <h1 align="center">MakerVault User Guide</h1>
 
 <p align="center">
-  The user guide for <strong>MakerVault v1.7.3</strong> — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
+  The user guide for <strong>MakerVault v1.7.4</strong> — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
 </p>
 
 <p align="center">
@@ -33,12 +33,12 @@ You can manage electronic boards and components, create projects and bills of ma
 | --- | --- |
 | **Projects and electronics** | Organise projects, boards, components, physical inventory, BOM allocations, technical files and wiring diagrams. |
 | **3D printing** | Manage printers, filament, physical/reusable spools, models, print history and printed parts. Monitor supported printers and camera feeds. |
-| **MakerVault Slicer** | Prepare STL/3MF models with independently installed **OrcaSlicer, Creality Print or Bambu Studio**, and **PrusaSlicer in MakerVault v1.7.3**. Use compatible native profiles, object settings, multi-tool painting, modifiers, supports and engine-specific tools, then review G-code before printing. |
+| **MakerVault Slicer** | Prepare STL/3MF models using independently installed **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca or Elegoo Slicer**. Use compatible native profiles, object settings, multi-tool painting, modifiers, supports and engine-specific tools, then review G-code before printing. |
 | **G-code Library** | Keep private G-code files, inspect their metadata and preview, browse supported printer files, and explicitly upload or start compatible jobs. |
 | **MakerTags and connected devices** | Generate QR/NFC identifiers, link physical items to records and use a paired RFID/NFC terminal for supported tag workflows. |
 | **Accounts and administration** | Manage users, permissions, secure sign-in options, HTTPS, integrations, storage, backups and restoration. |
 
-**PrusaSlicer availability:** MakerVault **v1.7.3 includes PrusaSlicer 2.9.7** through the existing native engine installer and shared desktop/mobile workbench, including native MMU/XL/INDX tool mapping; read the [Prusa/MMU/XL/INDX guidance](docs/guide/slicer/engines.md#prusa-mmu-xl-and-indx-native-materials) for tool mapping and validated restrictions.
+The shared slicer installer manages active engine versions, verified native profile catalogues and compatible printer, filament and process settings. OrcaSlicer provides the reviewed **2.5.3** compatibility build alongside **2.5.0** for rollback. PrusaSlicer installs unmodified publisher binaries from GPG-verified Flathub/OSTree. For MMU, XL/INDX and other topology-specific restrictions, read [engines and native profiles](docs/guide/slicer/engines.md).
 
 Native slicer-engine compatibility varies by engine, profile, printer and firmware. Slicing and printer submission are separate actions: MakerVault does not automatically start a print just because G-code was generated.
 
@@ -48,7 +48,7 @@ MakerVault uses **one Docker Compose file** and published container images. Each
 
 For a new Linux installation, follow the [step-by-step installation guide](docs/guide/getting-started/install.md), then [configure your server](docs/guide/getting-started/environment.md) and complete the first-run wizard. For a Windows host, use the [Docker Desktop / WSL2 guide](docs/guide/getting-started/windows.md).
 
-**New in v1.7.3:** [Read the v1.7.3 release guide](docs/guide/v1-7-3.md) for fuller build plates, complete large-G-code review, external 3MF geometry imports, accurate thumbnails and physical filament colours, improved native engine management and PrusaSlicer integration.
+The slicer guide explains [engine and profile selection](docs/guide/slicer/engines.md), [model preparation and painting](docs/guide/slicer/workbench.md), and [troubleshooting](docs/guide/slicer/troubleshooting.md). The native profile browser recognises the active installed engine release, suggests a matching native profile for a known printer and includes a **Generic** filament-manufacturer search filter.
 
 The [MakerVault Slicer guide](https://gavrd7.github.io/MakerVault-docs/slicer/) has its own section alongside the main user guide, including engine setup, profiles, painting and G-code review.
 
