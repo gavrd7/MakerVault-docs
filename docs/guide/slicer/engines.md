@@ -1,62 +1,58 @@
 # Slicing engines and native profiles
 
-MakerVault **v1.7.3 includes OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer 2.9.7** as independently installed native slicing engines. The [Prusa integration PR #213](https://github.com/gavrd7/MakerVault/pull/213) provides its signed MMU, XL and INDX mappings and genuine native G-code acceptance. Each engine is an independently installed native executable with its own version, source-verified integrity hashes, machine presets, processes and filament presets. Choosing a printer brand never forces a particular engine.
+MakerVault supports **six independently managed native slicing engines**. Every engine uses the shared browser workbench, but machine, process and filament presets belong to the **particular engine and installed version**. A printer's manufacturer does not restrict which compatible slicer you can select.
 
-## Engine lifecycle
+| Engine | Native runtime and everyday use |
+| --- | --- |
+| **OrcaSlicer** | Reviewed MakerVault compatibility binaries **2.5.0** and **2.5.3** can coexist. Use the engine manager to install, activate or roll back. The reviewed 2.5.3 binary includes a targeted upstream compatibility change; ordinary upstream AppImages are not automatically equivalent. |
+| **Creality Print** | Installed independently from approved native releases. Select a native machine, print-process and filament set matching the printer and CFS/tool arrangement. |
+| **Bambu Studio** | Installed from approved native releases with version-matched profiles. Multi-tool painting, layer schedules, flushing and towers depend on the qualified native release and printer topology. |
+| **PrusaSlicer** | Uses **official GPG-verified Flathub/OSTree** Prusa application content and its matching GNOME runtime, not a separately rebuilt MakerVault slicer. Existing installed versions remain available; qualification is version-specific. |
+| **Snapmaker Orca** | Native Snapmaker printer presets, shared painting and modifiers with U1-oriented software validation. A successful native slice is not proof of physical U1 tool pickup or start acknowledgement. |
+| **Elegoo Slicer** | Uses upstream native binaries and profiles, including tested **Centauri Carbon 2/CANVAS** workflows. **1.5.3.5** is a tested native compatibility release, not a fixed installation version. Some combined features remain conditional and physical CANVAS validation is separate. |
 
-Open **MakerVault Slicer → View engine installations**. The engine manager dynamically discovers available compatible native releases and shows installed versions, including the currently active release, with supported actions to **Install**, **Update**, **Switch** and **Uninstall** one engine at a time.
+## Install, switch and remove engines
 
-- Installing one engine never silently installs or removes another engine.
-- Switching to an older locally retained version verifies its recorded runtime identity; arbitrary upstream binaries are never silently substituted.
-- Native profiles retain their source engine and version. Removing an engine does not delete its previously saved models or G-code output.
-- An engine visible in the catalogue but not installed or approved cannot perform a real slice.
+Open **MakerVault Slicer → View engine installations**. Choose an engine and a published compatible version, then use **Install**, **Update**, **Switch** or **Uninstall** as appropriate. The engine manager reports installed versions and the active version; each operation affects only the selected engine.
 
-The combined service uses one `makervault-slicer` Docker container with separate restricted worker/installer processes; see [installation](installation.md).
+- A new engine is not installed automatically merely because its name appears in the catalogue. New or updated releases must pass their own integrity and native compatibility checks.
+- Previously installed versions can remain available for rollback, subject to stored identity verification. OrcaSlicer 2.5.0 is retained alongside 2.5.3 rather than silently replaced.
+- The engine manager refreshes available capabilities and native profile selections after an installation, switch, update or removal. Reopen the profile browser if a particular dropdown is already open while an installation finishes.
+- Engine versions, saved machine/process/filament profiles, saved drafts, source models and previously generated G-code are separate. Uninstalling a native engine does not delete all those records.
 
-## Choosing profiles
+Engines execute in the [separate slicer service](installation.md), not inside the web application. The restricted worker performs slicing; the installer has independent credentials to manage the persistent engine store.
 
-1. Select the engine, then the physical printer/nozzle. Official profile browsing follows the active version reported by the engine installer.
-2. Open **Change printer/profile** and search existing printer, process and filament profiles.
-3. If a profile is missing, use **Search official profiles** for the installed engine's active version or import a compatible engine-native profile. Required inheritance dependencies must resolve to the correct upstream source.
-4. Choose the build-plate type and matching nozzle/filament settings. A visual build-plate match does not guarantee printer firmware compatibility.
-5. Where available, use **Set as default**, **Import & set default**, or your own saved process overrides. Manufacturer presets remain intact when saving a custom copy.
+## Find and import native profiles
 
-OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer profiles are **not interchangeable** even if the physical printer model is the same.
+1. Choose the engine and your **physical printer** (including its nozzle and material configuration) in the slicer workbench.
+2. Open **Change printer/profile → Search official profiles**. The catalogue tracks the **active installed engine release**, not the most recently downloaded or merely selected version.
+3. Choose **Printer**, **Filament** or **Process**. For a recognised printer, MakerVault suggests the matching manufacturer and exact native printer model where the upstream catalogue contains a clear match. Check it; ambiguous or missing models require manual selection.
+4. For filaments, choose a manufacturer or **Generic**. Generic searches genuine upstream presets labelled Generic across the available native manufacturer catalogues. It is a **search filter**, not a fabricated manufacturer; imported results retain their actual vendor and source path.
+5. Search, review the native preset and its machine/nozzle, material or print-process requirements, and import it. Required parent/inheritance profiles must resolve to the same approved upstream source.
+6. Choose the matching native printer, filament(s) and process in the workbench. Save personalised process settings in a custom profile rather than overwriting the manufacturer's source preset.
 
-## Multi-material and painting
+**Do not reuse a preset from another engine or release** just because its display name mentions the same printer or PLA. Profile source, native inheritance, layer settings, tool count and nozzle diameter are compatibility requirements.
 
-For a multi-material slice, assign a verified native filament profile to **each logical material slot**. A physical MakerVault spool record can suggest a material and colour, but it does not automatically load a filament changer or alter the printer's material database.
+## Painting, tools and materials
 
-Supported settings can include object/region colour assignment, support painting, seam painting, fuzzy skin, variable-layer-height bands, flush volumes and prime towers. Features depend on the engine, selected native profiles, nozzle/extruder topology and actual G-code emitted.
+The workbench exposes compatible colour/material assignment, seam painting, support enforcers and blockers, fuzzy surfaces, modifiers/negative volumes, model-specific settings and variable-layer-height controls. **Availability depends on the actual installed engine/version, native machine/process profiles and feature combination.** MakerVault rejects known incompatible combinations rather than silently treating painted preview colours as printed material or accepting invalid native output.
 
-Bambu Studio **02.09.01.70** has executable tests proving two-tool model deposition, facet painting, support-enforcer extrusion, seam/fuzzy changes, selected 0.10/0.15 mm layer-height bands, directional flush multipliers and prime-tower placement. The native binary silently clamped one 0.30 mm request; MakerVault rejects that mismatch rather than claiming success. Tests are not blanket printer compatibility certification.
+For multi-material jobs, assign a real native filament preset to each logical tool. CFS, AMS, CANVAS, MMU and independent-toolhead printers differ: a tool number, slot colour or G-code preview cannot prove what physical material is loaded. Directional flushing and prime-tower settings must match the native material system. Inspect G-code toolchanges, deposition and purge before printer submission.
 
-Creality Print has known successful maintainer-tested multi-colour prints on specified hardware. Flushing output and material mapping still require physical-printer review. Multi-nozzle and independent-toolhead workflows are not interchangeable with a single-nozzle CFS/AMS configuration.
+For Bambu Studio **02.09.01.70**, native regression tests include verified two-tool deposition, facet painting, seam/support/fuzzy behaviours, selected variable-layer bands, flushing and tower placement. Other releases require their own validation. For Elegoo **1.5.3.5**, verified painted masks, selected combined effects, flush requests and modifier geometries have specific native audits and constraints; a combination not admitted by the editor is not automatically safe to force.
 
-## Prusa MMU, XL and INDX native materials
+### Prusa MMU, XL and INDX
 
-After installing PrusaSlicer using the common engine manager, choose a **native Prusa printer profile** with the correct nozzle size and tool topology. Use the same workbench on desktop and mobile; MakerVault maps its existing controls to native Prusa 3MF geometry, printer/process/filament INI settings and verified offline CLI slicing. There is no separate Prusa browser editor, independent app build or extra container to deploy.
+A **Prusa MMU** uses multiple logical filament tools through a single nozzle and typically requires compatible native wipe/prime tower behaviour. **XL and INDX-style independent-head** profiles expose actual head counts; do not assume a four-tool maximum or add an MMU wipe tower to an independent-head configuration.
 
-1. **MMU / single-nozzle material changer:** Assign a native filament profile to each *logical* material tool, including the base tool and every alternate colour. The selected verified MMU profile controls available native tools. A real MMU multicolour job uses an audited purge/prime tower and authenticates per-tool extrusion; do not equate a logical tool index with a physically loaded slot or use the presence of a coloured preview as proof of a material change.
-2. **Prusa XL / INDX / independent toolheads:** Select an independent-head printer profile and assign each actual native head's filament and compatible process. The available tool count comes from that profile (including verified XL and eight-head INDX-style combinations), not from a four-colour UI limit. An independent-head print must not inherit an MMU-only wipe tower.
-3. **Model-local painting:** Colour selected full or partial surfaces using the existing MakerVault paint controls. Individually painted models may use different tool selections; supported multi-swatch signed surface regions, multiple models, typed infill modifiers, negative volumes, selected seam/support/fuzzy paint and per-object settings are transmitted through native Prusa geometry and checked against generated moving-extrusion G-code.
-4. **Variable layers:** Verified independent-head and ordinary single-material model-local height bands remain supported. **PrusaSlicer 2.9.7 cannot generate usable multi-material MMU G-code for a request combining MMU materials and object-local variable-layer bands.** MakerVault rejects that specific combination; switch to a compatible topology/engine or remove that request, rather than accepting altered G-code.
-5. **Preview and submit:** Inspect the native G-code, filament/tool changes and estimated print details before saving or dispatching. Real-world PrusaLink printing, start acknowledgements and firmware-specific tool pickup require compatible physical printer validation; offline tests cannot prove a printer started.
+Choose the appropriate native Prusa printer profile before mapping tools and filaments. Supported native 2.9.7 tests include independently painted models, multi-swatch masks, modifiers and accepted seam/support/fuzzy combinations. **PrusaSlicer 2.9.7 cannot generate usable G-code for MMU multi-material combined with object-specific variable-layer-height scheduling**, so MakerVault blocks that combination. A different engine or printer topology is not automatically exempt without its own native acceptance.
 
-The renderer uses source geometry for library thumbnails, while any user-selected display-only filament colour is separate from native tool assignment. Machine/filament presets are **engine- and version-specific**; do not import Orca, Creality or Bambu process settings as if they were Prusa profiles. New Prusa native engine versions must pass their own verified installation and slicing acceptance and do not inherit automatic certification from the pinned 2.9.7 tests.
+### Printer-specific recommendations
 
-For daily work, see [Prepare, paint and slice](workbench.md). For missing profiles or rejected jobs, see [Troubleshooting](troubleshooting.md).
+MakerVault can recommend an engine for a recognised printer (for example, Creality Print for a compatible Creality printer, Snapmaker Orca for U1, or Elegoo Slicer for a corresponding Elegoo printer). Recommendations do not install engines, select unsupported printer presets, remove another engine or certify physical printer communication.
 
-## Native engine management in v1.7.3
+## Review G-code before printing
 
-Merged [PR #214](https://github.com/gavrd7/MakerVault/pull/214) discovers digest-verified compatible official Creality and Bambu native releases and matches catalogue profiles to the **active installed** engine version, not merely the engine selected in the workbench. Existing independently installed runtimes and saved drafts remain intact; a newly discovered binary may still need release-specific advanced painting or physical-printer qualification. This is part of **v1.7.3**. See the [v1.7.3 release guide](../v1-7-3.md).
+A successful slice produces **G-code for review**, not a print-start command. Inspect the toolpaths, actual material/tool assignments, model placements, Z heights, supports and prime/purge structures. Saving to the G-code Library and uploading or starting on a compatible printer remain separate deliberate actions with printer-specific checks. Physical Snapmaker U1, Elegoo CANVAS and other unverified hardware behaviours are not proven by software-only CLI tests.
 
-## Dynamic releases and custom runtime exceptions
-
-Creality Print and Bambu Studio use version-matched official GitHub release assets on supported Linux platforms. The installer checks publisher-provided digests and tests headless CLI startup before activating a download. Matching native profile catalogues are resolved from the exact stable upstream release and recorded by immutable source commit. **A successful install is not proof of every advanced slicing feature**; the corresponding native project and output still need validation.
-
-OrcaSlicer currently retains MakerVault's reviewed custom 2.5.0 build for the upstream cut-retraction incompatibility. This is an explicit binary-source exception; its native profiles still derive from the corresponding upstream Orca version.
-
-PrusaSlicer upstream's 2.9.7 release does not publish a Linux AppImage. MakerVault therefore uses separately published, source-verified native Linux runtime archives with bounded extraction, per-file checksums and real extrusion smoke tests. New stable Prusa runtimes can be built and published through the manually dispatched independent runtime workflow, without a new MakerVault application release. Existing confirmed 2.9.7 XL/INDX and MMU feature evidence does not automatically certify a future Prusa version.
-
-A profile search's **Matching official profile release** is read-only by design: it reports the active installed release obtained from the installer. Switching a retained version in **View engine installations** and reopening search updates that value. Previously imported profiles and saved drafts keep their original source identity.
+See [Prepare, paint and slice](workbench.md), [Slicer troubleshooting](troubleshooting.md) and [printer submission](../using/gcode-and-print-submission.md).

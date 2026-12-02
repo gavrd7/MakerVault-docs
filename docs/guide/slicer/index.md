@@ -1,10 +1,10 @@
 # MakerVault Slicer
 
-**MakerVault v1.7.3 includes MakerVault Slicer** with four integrated native engines: **OrcaSlicer**, **Creality Print**, **Bambu Studio** and **PrusaSlicer**. The same browser-based preparation, painting, slicing and G-code review workspace works on desktop and mobile. Their executables are installed and verified individually in the combined slicer container rather than bundled into the MakerVault web application.
+MakerVault provides one browser-based workspace for **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca and Elegoo Slicer**. Install each native engine separately, choose matching printer/process/filament profiles, prepare and paint models, slice them with the actual engine and inspect the resulting G-code before saving or sending it to a printer.
 
-The slicer runs in its own container as part of the standard four-container deployment. All existing model, filament/spool, G-code Library, live printer monitoring and explicit printer-submission features remain usable without it.
+The optional slicer runs in a separate `makervault-slicer` container within the standard four-container deployment. MakerVault's Model Library, filament/spool records, G-code Library and printer monitoring continue to work without an installed slicer engine.
 
-**Platform compatibility:** The v1.7.3 slicer container targets **Linux AMD64 (x86-64)**, including x86-64 Docker Desktop hosts running Linux containers. **ARM64 slicer images are not available** for Raspberry Pi, Apple Silicon or other ARM64 hosts, even though the main MakerVault application offers an ARM64 image. See [supported platforms and limitations](installation.md#supported-platforms-v173).
+**Platforms:** The published native slicer container uses **Linux AMD64 (x86-64)**, including suitable x86-64 Docker Desktop hosts. The main application also has an ARM64 image, but the native slicer container does **not** support ARM64 Linux, Raspberry Pi or Apple Silicon natively. See [installation and compatibility](installation.md).
 
 ## Start here
 
@@ -17,13 +17,11 @@ The main [3D Printing guide](../using/printing.md) explains printer and filament
 
 ## Native engines and physical printing
 
-The same workbench supports different installed engines, but each uses **its own native machine, filament and process profiles**. Choosing a printer brand does not lock you to that manufacturer's slicing engine. Imported presets must match the selected engine/version, nozzle, topology and printer firmware.
+Each engine has its **own version-specific machine, filament and process profiles**. The engine manager automatically reconciles active version and catalogue information when an engine is installed or switched; choosing a printer does not force a particular engine.
 
-**PrusaSlicer 2.9.7 (included in v1.7.3)** uses an independently installed verified Linux native runtime and the existing desktop/mobile toolset, not a separate browser slicer or modified desktop AppImage. Native PrusaSlicer 2.9.7 acceptance includes MMU colour/tower operations, independent XL and INDX-compatible heads, per-model logical tools, signed surface painting, typed modifiers/cavities and compatible support, seam, fuzzy and variable-layer behaviours. The MMU multi-material + object-local variable-layer combination is a verified 2.9.7 incompatibility and remains blocked rather than being silently ignored. Read the [Prusa material and tool guide](engines.md#prusa-mmu-xl-and-indx-native-materials).
+The official profile browser can suggest a model from the selected known printer and offers a **Generic** filament-manufacturer filter. OrcaSlicer supports the reviewed MakerVault 2.5.3 binary alongside 2.5.0; PrusaSlicer uses publisher-signed Flathub content; Snapmaker Orca and Elegoo Slicer use the same workbench with their own native compatibility boundaries. See [engine and profile selection](engines.md).
 
-Real executable regression tests validate selected capabilities. Bambu Studio 02.09.01.70, for example, has tests for material/tool deposition, painted facets, support-enforcer extrusion, seam/fuzzy effects, selected variable-layer bands, flush-volume multipliers and prime-tower placement. Other engine capabilities and printer topologies vary. These tests do not prove every profile or physical printer will print successfully.
-
-**Slicing is not printing.** Generated G-code must be reviewed and any subsequent printer upload/start requires a separate, explicit action and printer-specific validation. Slicing never silently starts the printer, changes the printer material database or deducts filament stock.
+Supported native painting, modifiers, towers, variable layers and material mappings depend on the engine, exact release, printer topology and feature combination. **Slicing is not printing:** finished G-code must be reviewed, and physical upload/start is always separate and explicitly authorised. Native software tests do not certify all printer firmware or hardware behaviour.
 
 ## Screenshots
 

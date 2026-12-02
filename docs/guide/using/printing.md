@@ -17,9 +17,9 @@
 
 ## MakerVault Slicer
 
-MakerVault v1.7.0 includes an optional native slicing service for **OrcaSlicer, Creality Print and Bambu Studio**. Choose a compatible installed engine, native printer/process/filament profiles and build-plate type, then prepare models and review the generated G-code.
+MakerVault includes an optional native slicing service for **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca and Elegoo Slicer**. Select a compatible installed engine/version and your printer, then choose its native printer, process and filament profiles. Use the shared workbench to arrange, paint, modify and slice models, inspect G-code and explicitly save or send the result to a supported printer.
 
-The shared editor supports placement, settings and selected painting, multicolour, support, seam, fuzzy and variable-layer controls as supported by the native engine and printer topology. Its **Device** button opens the live printer monitor over the slicer; closing the modal returns to your current workbench.
+The engine manager keeps the active native version and official profile catalogue in sync. Known printers can suggest a matching native manufacturer/model, and the **Generic** filament filter searches genuine publisher profiles. Each engine/version retains its own material system and supported combinations; software-only slices do not validate hardware toolchanges or physical purge quality.
 
 See the dedicated [MakerVault Slicer guide](../slicer/index.md), [installation](../slicer/installation.md) and [engine/profile management](../slicer/engines.md). Slicing does not start a print or automatically deduct spool stock.
 

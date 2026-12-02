@@ -1,6 +1,6 @@
 # Prepare, paint and slice models
 
-The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer** share the same desktop/mobile workbench in **MakerVault v1.7.3**, with each engine retaining its own native profiles and topology-specific restrictions.
+The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca and Elegoo Slicer** share the same desktop/mobile workbench, with each engine retaining its own native profiles and topology-specific restrictions.
 
 ## From a model to G-code
 
@@ -41,14 +41,18 @@ You can use the shared paint, model-selection, modifier, support-enforcer, seam 
 
 **Important restriction:** PrusaSlicer 2.9.7's native MMU multi-material execution does not produce valid G-code for object-local variable-layer-height requests. Use compatible fixed layers for MMU multicolour, or choose a supported independent-toolhead or single-material route when variable layers are required. Physical printer start and PrusaLink acknowledgements still require a compatible adapter, explicit confirmation and real hardware evidence.
 
-## External 3MF projects, dense plates and complete previews in v1.7.3
+## Imported 3MF projects, full plates and previews
 
-The improvements in [the v1.7.3 release guide](../v1-7-3.md) include:
+- **Open project (.3mf)** supports MakerVault-saved projects and geometry extraction from compatible third-party 3MF files. MakerVault's own projects retain editable workbench state; **external slicer archives import their geometry onto one new plate only**. The original native vendor settings, painted regions and editable multi-plate structure are not recovered; review and choose new profiles before slicing.
+- **Dense and mixed plates** can include up to 200 positioned instances, subject to source-mesh limits, bed clearance, CPU, memory, archive limits and engine execution. This is a model-count ceiling, not a guarantee that every full bed slices successfully.
+- **G-code preview** streams complete layers without intentionally truncating the original toolpaths. On a mobile connection interrupted while loading a large file, select **Retry remaining layers** rather than treating a partial preview as complete.
+- **Source-based thumbnails** depict geometry, cavities, cuts and supported paint. Display colour follows physical filament information where available, linked spool and native presets, but a thumbnail-only colour override **never** alters the tool or material printed.
 
-- **Open project (.3mf)** accepts both MakerVault-saved projects and supported 3MF files created in other slicers. MakerVault projects preserve their saved editable data; **foreign projects import geometry into one new plate only**, with an explicit notice that original manufacturer profiles, painting, multiple plate/part editability and slicer settings were not reconstructed. Recheck all settings before slicing.
-- **Dense/mixed plates** can admit up to 200 instances, while retaining source and combined geometry, memory, CPU, and native engine limits. This is not unlimited bed capacity; verify each position and result. Ordinary Creality **single-material** multi-model slicing uses placed STL without modifying CFS/paint/modifier routes.
-- **Large G-code layer viewing** streams complete file layers losslessly and retains original moves. If a mobile request fails, select **Retry remaining layers** to continue loading, rather than reslicing or accepting a partial 70-of-240-layer view.
-- **Thumbnail appearance** is generated from source geometry where possible, preserving true cavities, negative cuts and surface paint. The displayed colour favours physically loaded filament slots, then linked spools and saved/native swatches; a manual override affects the thumbnail **only**, not real printer tools or material settings.
+## Engine version and profile switching
+
+When you install, remove or activate another native engine release, the workbench refreshes the active version, supported capabilities and native profile choices. **Search official profiles** uses the actual active installed release, not just a previously selected label. For a known printer it suggests an unambiguous matching manufacturer/model; for filament presets, **Generic** filters real native catalogues across manufacturers without discarding upstream source information.
+
+Check the printer/nozzle and print process after a version change. Re-import compatible profiles if needed; never rename an old engine's preset to make it appear native to a different version. OrcaSlicer 2.5.0 and reviewed 2.5.3 can both be retained and activated independently.
 
 ## G-code inspection and printing
 

@@ -8,17 +8,21 @@ MakerVault's Model Library, printer monitoring and G-code management work withou
 | **Slicer service unavailable** | Container health, private network, installer/worker tokens, immutable image identity and engine registry |
 | **Engine missing / Install failed** | Exact native engine version, approved source and SHA-256; installer UID's access to persistent engine storage |
 | **No compatible profiles** | Engine/version match, machine/nozzle topology, native parent dependencies and profile source |
+| **Installer not configured / dropdowns disabled** | Check the paired application/worker images, installer token, and internal `http://makervault-slicer:8091` service URL; the legacy `slicer-worker` alias remains supported |
+| **Profile catalogue HTTP 500 / slow to open** | Confirm the active version has an approved exact native catalogue; check application logs for source-resolution errors and verify that the installer responds |
+| **Known printer not preselected** | Verify the printer manufacturer/model/nozzle and whether the active native catalogue includes an unambiguous matching machine preset |
+| **Generic filament search empty** | Confirm the profile type is Filament, the active engine's catalogues are available and the upstream names actually contain Generic presets |
 | **Model invalid / Slice rejected** | Mesh and 3MF integrity, material assignments, native settings and bounded model limits; 200 instances is a maximum admission count, **not** a guarantee a full complex plate will slice |
-| **External 3MF project lost its slicer settings** | The v1.7.3 external project fallback imports geometry only into one new plate; original manufacturer profiles, paint and editable multi-plate structures must be reapplied |
-| **Large preview stopped partway on mobile** | For a release containing PR #208, choose **Retry remaining layers** and check the total layer count; preserve all original toolpaths rather than reslicing or accepting a truncated view |
+| **External 3MF project lost its slicer settings** | External slicer 3MF archives import geometry only into one new plate; original manufacturer profiles, paint and editable multi-plate structures must be reapplied |
+| **Large preview stopped partway on mobile** | Choose **Retry remaining layers** and check the total layer count; preserve all original toolpaths rather than reslicing or accepting a truncated view |
 | **Thumbnail wrong colour / missing cavity** | Confirm source geometry is watertight and a release includes PR #216; check the actual assigned loaded filament slot, linked spool, saved swatch and any thumbnail-only override. Display colour never changes physical tool mapping |
 | **Paint not reflected in G-code** | Actual native binary capabilities, selected facet/support/seam/fuzzy settings and tool assignments; visual paint alone is not proof |
 | **Unexpected variable layers** | Real G-code Z increments versus requested heights; Prusa 2.9.7 MMU multi-material + object-local variable-layer requests are explicitly incompatible and must not be forced through |
 | **Prusa tool/colour mismatch** | Confirm the installed Prusa release, profile-derived MMU versus XL/INDX tool count, independent native filament assignments and source-painted regions; preview-only colour overrides do not select hardware tools |
 | **Prusa paint/modifier combination rejected** | Check the exact native effect requested and verify support/seam/fuzzy/modifier geometry; MakerVault refuses unproven combinations instead of dropping changes or trusting G-code completion alone |
-| **Prusa native version unavailable** | Confirm a compatible verified Linux runtime exists for the selected engine version; Prusa upstream 2.9.7 offers no official Linux AppImage, so use the supported installer rather than substituting an arbitrary binary |
+| **Prusa native version unavailable** | Confirm a compatible publisher-signed Flathub/OSTree Prusa version and matching GNOME runtime are available; do not substitute an arbitrary AppImage or a repackaged binary |
 | **Unexpected flush or prime tower** | Native material changer mode, directional volumes, multiplier, tower placement and firmware commands |
-| **Device returns to dashboard** | Use a release containing the slicer's in-place Device modal; closing it should retain your workbench |
+| **Device returns to dashboard** | The in-place Device modal should retain your workbench when closed |
 | **Upload / Start unavailable** | Compatible printer adapter, printer state, firmware, material/tool mapping and separate print authorisation |
 
 ## Safe checks
@@ -38,19 +42,19 @@ If upgrading from earlier staging/development releases, the old multiple Compose
 
 When reporting a problem, include the MakerVault version/commit, exact slicer engine/version, printer model/topology, non-secret worker diagnostics and what native G-code did or did not contain. Redact accounts, file names, host addresses and tokens.
 
-## v1.7.3 slicer troubleshooting
+## Large plates, previews and material colours
 
-The shared features in [the v1.7.3 release guide](../v1-7-3.md) include external 3MF **Open project**, source-geometry thumbnails and large-preview resume. Use matching v1.7.3 application/slicer images and verify existing engine installations after upgrading.
+Dense-plate admission can fail on actual model meshes, triangles, bed limits, memory, CPU, time or native engine constraints. The **200-model** instance limit does not remove those budgets. A completed native slice and a completely loaded toolpath preview are distinct: if the browser has not loaded every layer, use **Retry remaining layers**.
 
-Dense-plate validation can still fail on actual model meshes, source/plate triangle limits, CPU, worker time or native engine constraints. A **200-model** editor limit is not an unlimited resource budget. For slow previews, distinguish a successful slice from a partially loaded toolpath. For mismatched colours, distinguish display-only thumbnails from actual native tool slots and filament presets.
+Source-geometry thumbnails are independent of real tool and material mapping. If the display colour differs from the expected filament, inspect the physical loaded slot, spool link, saved swatch and native tool assignments before changing a preset.
 
 ## PrusaSlicer diagnostic checklist
 
-MakerVault **v1.7.3** includes native PrusaSlicer through [PR #213](https://github.com/gavrd7/MakerVault/pull/213). Choose the active verified native Prusa release, then match its printer profile (MMU, XL or INDX), nozzle, source catalogue, process profile and all selected logical filament tools. Saved drafts retain their original source/version identity. For MMU, verify the purge tower is present and that the requested material changes match genuine tool paths; for independent heads, do not apply MMU-only tower assumptions. If a slice fails after adding multiple painting effects or modifier volumes, simplify the combination to isolate the incompatible native request; never remove printer safety/audit checks or silently discard a MakerVault edit. Physical PrusaLink start validation is separate from successful offline slicing.
+Choose the active verified native Prusa release, then match its printer profile (MMU, XL or INDX), nozzle, source catalogue, process profile and all selected logical filament tools. Saved drafts retain their original source/version identity. For MMU, verify the purge tower is present and that the requested material changes match genuine tool paths; for independent heads, do not apply MMU-only tower assumptions. If a slice fails after adding multiple painting effects or modifier volumes, simplify the combination to isolate the incompatible native request; never remove printer safety/audit checks or silently discard a MakerVault edit. Physical PrusaLink start validation is separate from successful offline slicing.
 
 ## Official catalogue version mismatch
 
-The profile browser reads the active installed engine version from the installer whenever official search opens. Installing an additional version without activating it does not change the profile source. Use View engine installations → Switch, then reopen profile search; the matching release should update automatically. Older saved drafts and native profiles retain their original version identity. Never relabel an incompatible native preset as another release. If the catalogue is absent, inspect the official upstream source and installer availability, not only the workspace selection.
+The profile browser follows the actual **active installed release**, with a cached engine version allowing a prompt modal opening. Installing a different version without activating it does not change the profile source. Use **View engine installations → Switch** to select the intended version; MakerVault refreshes capabilities and profile catalogues after the change. Older saved drafts and native profiles retain their original version identity. Never relabel an incompatible native preset as another release. If the catalogue is absent, inspect the official upstream source and installer availability, not only the workspace selection.
 
 ## Engine-store startup permissions
 

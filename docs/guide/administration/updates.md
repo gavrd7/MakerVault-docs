@@ -25,7 +25,7 @@ sudo docker compose logs --tail=100 makervault
 If you pin `MAKERVAULT_IMAGE` in `.env`, change that value to the release you intend to run before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.3
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.4
 ```
 
 ## Upgrading with MakerVault Slicer
@@ -43,13 +43,17 @@ sudo docker compose up -d
 sudo docker compose ps
 ```
 
-Installed native engine binaries and their registry persist in the separate engine-store named volume or bind mount. The image containing the storage migration prepares ordinary root-owned mounts without Compose changes; compliant installer-owned stores are retained. Check `docker compose logs makervault-slicer` if the filesystem rejects migration. Never delete engine storage to resolve permissions. Updating the application does not automatically change active native engine versions. The engine manager discovers compatible releases, verifies downloads, switches retained versions and explicitly uninstalls engines. Official profile search follows the active engine version selected by the installer. OrcaSlicer's reviewed custom build and independently published Prusa Linux runtimes retain their own integrity checks.
+Installed native engine binaries and their registry persist in the separate engine-store named volume or bind mount. The image containing the storage migration prepares ordinary root-owned mounts without Compose changes; compliant installer-owned stores are retained. Check `docker compose logs makervault-slicer` if the filesystem rejects migration. Never delete engine storage to resolve permissions. Updating the application does not automatically change active native engine versions. The engine manager discovers compatible releases, verifies downloads, switches retained versions and explicitly uninstalls engines. Official profile search follows the active engine version selected by the installer. OrcaSlicer's reviewed 2.5.0/2.5.3 compatibility binaries and PrusaSlicer's official signed Flathub/OSTree installation retain their own integrity checks.
 
 **Older staging deployments:** the previous Compose overlays are retired. Before upgrading, identify your existing private `.env`, any `.slicer-staging.env`, Docker volumes and installed engine identities. Preserve everything and verify the combined release image and permissions before removing legacy services. Do not run `docker compose down -v`: it can erase database, media, keys and slicer engine storage.
 
-## Upgrading to v1.7.3
+## Verify your slicer after an update
 
-The [v1.7.3 release guide](../v1-7-3.md) covers included improvements to large plates, Creality single-filament multi-model slicing, lossless mobile G-code preview, external 3MF imports, source-derived thumbnails, native engine management and PrusaSlicer 2.9.7. Use matching **v1.7.3 application and slicer images**. Preserve `.env`, database, encryption keys, media and engine store, and verify native engine version/profile matches after updating.
+The paired MakerVault application and slicer images carry their own release identity, while native slicer engines remain in persistent engine storage. The same manager offers **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca and Elegoo Slicer**. No application upgrade silently replaces all active engine versions.
+
+After updating the application and worker, check their health and open **View engine installations** to confirm installed/active versions. Open official profile search for the selected printer: it should use the active engine release and suggest a real matching machine preset where the native catalogue provides one. The **Generic** filament manufacturer option filters native profile results and does not create a new vendor. Inspect machine/nozzle and tool profiles before running a small test slice.
+
+For OrcaSlicer, reviewed 2.5.0 and 2.5.3 are separately managed and can be switched without replacing the rest of the stack. Hardware-specific material systems require separate physical validation before relying on print-start or purge behaviour.
 
 ## Check the result
 

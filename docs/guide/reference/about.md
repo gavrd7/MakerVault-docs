@@ -2,7 +2,7 @@
 
 ## Version and scope
 
-This guide describes **MakerVault v1.7.3**, including the independently installed **OrcaSlicer, Creality Print, Bambu Studio and PrusaSlicer** engines in the optional MakerVault Slicer, G-code review, confirmed print submission, live printer/camera integrations, connected devices, MakerTag management and the established inventory/project workflow. Native engine verification and real printer compatibility are separately qualified; a passing test fixture is not certification of every machine or material combination. The deployment guide uses one `docker-compose.yml` with the standard four-container stack and no optional slicer Compose profile.
+This guide describes **MakerVault v1.7.4**, including the independently installed **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca and Elegoo Slicer** engines in the optional MakerVault Slicer, G-code review, confirmed print submission, live printer/camera integrations, connected devices, MakerTag management and the established inventory/project workflow. Native engine verification and real printer compatibility are separately qualified; a passing test fixture is not certification of every machine or material combination. The deployment guide uses one `docker-compose.yml` with the standard four-container stack and no optional slicer Compose profile.
 
 Linux with the supplied Docker Compose configuration remains the preferred always-on server deployment. Windows users can also follow the documented Docker Desktop, Docker Desktop + WSL2 integration, or direct WSL2 Docker Engine routes. NAS/Portainer and macOS remain platform-adaptation cases rather than fully validated walkthroughs. No measured minimum hardware specification is claimed.
 
