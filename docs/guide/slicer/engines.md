@@ -51,6 +51,23 @@ Choose the appropriate native Prusa printer profile before mapping tools and fil
 
 MakerVault can recommend an engine for a recognised printer (for example, Creality Print for a compatible Creality printer, Snapmaker Orca for U1, or Elegoo Slicer for a corresponding Elegoo printer). Recommendations do not install engines, select unsupported printer presets, remove another engine or certify physical printer communication.
 
+## Independent slicer projects and licences
+
+MakerVault's slicer engine manager integrates independently maintained projects. **The upstream projects and contributors own their respective code and assets.** MakerVault does not claim an endorsement, sponsorship or trademark affiliation. Engine availability and installed versions are independent of the projects' software licences.
+
+| Project | Source and project licence |
+| --- | --- |
+| OrcaSlicer | [Source](https://github.com/OrcaSlicer/OrcaSlicer) · [AGPL-3.0](https://github.com/OrcaSlicer/OrcaSlicer/blob/40ecc66f78ed72dc368e0c1ebe40d77f00cc8a19/LICENSE.txt) |
+| Creality Print | [Source](https://github.com/CrealityOfficial/CrealityPrint) · [AGPL-3.0](https://github.com/CrealityOfficial/CrealityPrint/blob/6262848e302b8c0d593f2b341cd01310aa2f58a1/LICENSE.txt) |
+| Bambu Studio | [Source](https://github.com/bambulab/BambuStudio) · [AGPL-3.0](https://github.com/bambulab/BambuStudio/blob/23a33758933e712c6041e1f8f135f7d6b50004aa/LICENSE) |
+| PrusaSlicer | [Source](https://github.com/prusa3d/PrusaSlicer) · [AGPL-3.0](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/LICENSE) |
+| Snapmaker Orca | [Source](https://github.com/Snapmaker/OrcaSlicer) · [AGPL-3.0](https://github.com/Snapmaker/OrcaSlicer/blob/v2.4.1/LICENSE.txt) |
+| ElegooSlicer | [Source](https://github.com/elegooofficial/ElegooSlicer) · [AGPL-3.0](https://github.com/elegooofficial/ElegooSlicer/blob/v1.5.3.5/LICENSE.txt) |
+
+MakerVault also tracks Anycubic Slicer Next and UltiMaker Cura as prospective integrations; naming a project here does not mean its engine is installed or available for release.
+
+**Reviewed OrcaSlicer binaries:** MakerVault distributes compatibility-modified Orca 2.5.0 and 2.5.3 builds to support Creality cut-retraction values while preserving the native printer profiles. Their exact upstream commits, modification, binary checksums, build instructions and source availability are documented in the [MakerVault corresponding-source record](https://github.com/gavrd7/MakerVault/blob/main/docs/development/orca-corresponding-source.md). The separate [third-party notices](https://github.com/gavrd7/MakerVault/blob/main/THIRD_PARTY_NOTICES.md) describe fonts, artwork, profiles and bundled runtime libraries. All independent material remains subject to its applicable terms.
+
 ## Review G-code before printing
 
 A successful slice produces **G-code for review**, not a print-start command. Inspect the toolpaths, actual material/tool assignments, model placements, Z heights, supports and prime/purge structures. Saving to the G-code Library and uploading or starting on a compatible printer remain separate deliberate actions with printer-specific checks. Physical Snapmaker U1, Elegoo CANVAS and other unverified hardware behaviours are not proven by software-only CLI tests.
