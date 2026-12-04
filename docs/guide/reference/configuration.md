@@ -43,6 +43,7 @@ The repository's `.env.example` is the full deployment reference. This table cov
 | `POSTGRES_DB` / `POSTGRES_USER` / `POSTGRES_PASSWORD` | Database identity/credentials; retain original values for existing storage |
 | `ENRICH_BOARD_CATALOGUE` | Master switch for technical board enrichment |
 | `SEED_CATALOGUE_IMAGES` | Master switch for automatic catalogue images |
+| `MAKERVAULT_GITHUB_TOKEN` | Optional GitHub API token for slicer release metadata; takes precedence over the encrypted GUI token. Anonymous discovery remains supported. |
 | `SYNC_ORCASLICER_PRINTER_CATALOGUE` | Optional printer catalogue expansion |
 | `OIDC_*` | Optional identity-provider bootstrap settings |
 | `EMAIL_*` / `DEFAULT_FROM_EMAIL` | Optional SMTP delivery |
