@@ -27,8 +27,8 @@ Engines execute in the [separate slicer service](installation.md), not inside th
 1. Choose the engine and your **physical printer** (including its nozzle and material configuration) in the slicer workbench.
 2. Open **Change printer/profile → Search official profiles**. The catalogue tracks the **active installed engine release**, not the most recently downloaded or merely selected version.
 3. Choose **Printer**, **Filament** or **Process**. For a recognised printer, MakerVault suggests the matching manufacturer and exact native printer model where the upstream catalogue contains a clear match. Check it; ambiguous or missing models require manual selection.
-4. For filaments, choose a manufacturer or **Generic**. Generic searches genuine upstream presets labelled Generic across the available native manufacturer catalogues. It is a **search filter**, not a fabricated manufacturer; imported results retain their actual vendor and source path.
-5. Search, review the native preset and its machine/nozzle, material or print-process requirements, and import it. Required parent/inheritance profiles must resolve to the same approved upstream source.
+4. For filaments, the editable search filter is prefilled with the selected printer model. Clear or change it to broaden the search, then choose a manufacturer or **Generic**. Generic searches genuine upstream presets labelled Generic across the available native manufacturer catalogues. It is a **search filter**, not a fabricated manufacturer; imported results retain their actual vendor and source path.
+5. Search, review the native preset and its machine/nozzle, material or print-process requirements, and import it. Internal parent and template presets are hidden from the selectable results; required inheritance profiles still resolve from the same approved upstream source.
 6. Choose the matching native printer, filament(s) and process in the workbench. Save personalised process settings in a custom profile rather than overwriting the manufacturer's source preset.
 
 **Do not reuse a preset from another engine or release** just because its display name mentions the same printer or PLA. Profile source, native inheritance, layer settings, tool count and nozzle diameter are compatibility requirements.
@@ -56,3 +56,5 @@ MakerVault can recommend an engine for a recognised printer (for example, Creali
 A successful slice produces **G-code for review**, not a print-start command. Inspect the toolpaths, actual material/tool assignments, model placements, Z heights, supports and prime/purge structures. Saving to the G-code Library and uploading or starting on a compatible printer remain separate deliberate actions with printer-specific checks. Physical Snapmaker U1, Elegoo CANVAS and other unverified hardware behaviours are not proven by software-only CLI tests.
 
 See [Prepare, paint and slice](workbench.md), [Slicer troubleshooting](troubleshooting.md) and [printer submission](../using/gcode-and-print-submission.md).
+
+Compatible installed versions share native adapters and job-specific checks. Historical native feature verification does not automatically transfer to a different binary. Exact installed version, matching native profiles and applicable geometry, material and G-code audits remain required.
