@@ -50,7 +50,7 @@ You can use the shared paint, model-selection, modifier, support-enforcer, seam 
 
 ## Engine version and profile switching
 
-When you install, remove or activate another native engine release, the workbench refreshes the active version, supported capabilities and native profile choices. **Search official profiles** uses the actual active installed release, not just a previously selected label. For a known printer it suggests an unambiguous matching manufacturer/model; for filament presets, **Generic** filters real native catalogues across manufacturers without discarding upstream source information.
+When you install, remove or activate another native engine release, the workbench refreshes the active version, supported capabilities and native profile choices. **Search official profiles** uses the actual active installed release, not just a previously selected label. For a known printer it suggests an unambiguous matching manufacturer/model; for filament presets, the selected printer model prefills the editable search field and **Generic** filters real native catalogues across manufacturers without discarding upstream source information. Internal parent presets are hidden from search, but their inheritance remains available.
 
 Check the printer/nozzle and print process after a version change. Re-import compatible profiles if needed; never rename an old engine's preset to make it appear native to a different version. OrcaSlicer 2.5.0 and reviewed 2.5.3 can both be retained and activated independently.
 

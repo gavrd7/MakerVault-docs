@@ -1,12 +1,12 @@
 # Install and manage MakerVault Slicer
 
-MakerVault v1.7.4 includes **`makervault-slicer`**, a separate container supplied through GHCR. The application, slicer, PostgreSQL and Redis are the **four long-running services**. The **supplied example** names both the Compose service and container `makervault-slicer`, while preserving `slicer-worker` as a legacy network alias. **Existing installations can retain their own Compose service name without any change.** Only those who deliberately replace an older Compose file with the renamed example need the [optional one-time container recreation instructions](../administration/updates.md#upgrading-with-makervault-slicer). They share one Docker network named `makervault`. Only MakerVault's user-facing web/camera ports are published; slicer, PostgreSQL and Redis remain internal.
+MakerVault v1.7.6 includes **`makervault-slicer`**, a separate container supplied through GHCR. The application, slicer, PostgreSQL and Redis are the **four long-running services**. The **supplied example** names both the Compose service and container `makervault-slicer`, while preserving `slicer-worker` as a legacy network alias. **Existing installations can retain their own Compose service name without any change.** Only those who deliberately replace an older Compose file with the renamed example need the [optional one-time container recreation instructions](../administration/updates.md#upgrading-with-makervault-slicer). They share one Docker network named `makervault`. Only MakerVault's user-facing web/camera ports are published; slicer, PostgreSQL and Redis remain internal.
 
 ## Supported platforms
 
 The **MakerVault Slicer image is Linux AMD64 (x86-64) only**. On x86-64 Linux it runs natively as a Linux container; on x86-64 Windows with Docker Desktop or Intel macOS with Docker Desktop, Linux-container execution is possible (host-specific compatibility still needs testing). No native Windows or macOS slicer image is distributed.
 
-The **main MakerVault application** publishes AMD64 and ARM64 images, but the **slicer has no native ARM64 image in v1.7.4**. This includes ARM64 Linux, Raspberry Pi and Apple Silicon hosts. The standard four-container Compose installation therefore is not natively supported on ARM64; the slicer may fail to start even when the main application supports the processor. AMD64 emulation on ARM64 has not been validated as supported. A future ARM64 slicer image would need compatible verified native engine binaries and testing.
+The **main MakerVault application** publishes AMD64 and ARM64 images, but the **slicer has no native ARM64 image in v1.7.6**. This includes ARM64 Linux, Raspberry Pi and Apple Silicon hosts. The standard four-container Compose installation therefore is not natively supported on ARM64; the slicer may fail to start even when the main application supports the processor. AMD64 emulation on ARM64 has not been validated as supported. A future ARM64 slicer image would need compatible verified native engine binaries and testing.
 
 ## Install the stack
 
@@ -21,7 +21,7 @@ sudo docker compose ps
 
 There are **no Compose profiles, extra YAML overlays or local source builds** in the normal deployment. The slicer worker and engine installer run as separate restricted processes inside the one `makervault-slicer` container. The image containing the storage migration prepares ordinary root-owned bind mounts and named volumes on startup, without a fifth container or additional Compose capabilities.
 
-**Release slicer image:** `ghcr.io/gavrd7/makervault-slicer:1.7.4`. The matching `v1.7.4` release tag automatically publishes both the MakerVault application image and its matching slicer image through one release workflow. The application image includes the reviewed slicer digest, so normal installers do not need to copy image hashes into `.env`. The legacy `0.1.0` image cannot run the combined worker/installer entry point and must not be substituted.
+**Release slicer image:** `ghcr.io/gavrd7/makervault-slicer:1.7.6`. The matching `v1.7.6` release tag automatically publishes both the MakerVault application image and its matching slicer image through one release workflow. The application image includes the reviewed slicer digest, so normal installers do not need to copy image hashes into `.env`. The legacy `0.1.0` image cannot run the combined worker/installer entry point and must not be substituted.
 
 ## Install an engine
 
@@ -52,3 +52,7 @@ By default, installed native engines persist in the Docker volume `makervault_sl
 A standard root-owned host directory is prepared automatically by the image containing the migration; existing compliant installer-owned directories remain supported. For an **existing** installation, first back up, migrate and verify all installed engine files and the registry; changing the path does not automatically move them. See [Storage](../getting-started/storage.md#prepare-a-custom-slicer-engine-directory).
 
 See [Engines and profiles](engines.md), [Workbench](workbench.md) and [Troubleshooting](troubleshooting.md) for everyday slicing.
+
+### Optional GitHub credentials
+
+Release discovery works without a GitHub token. If multiple installations share an internet connection, the anonymous API quota may be exhausted. An administrator can configure a token in Settings or the engine manager. The saved value is encrypted and is not returned by the API. Alternatively set `MAKERVAULT_GITHUB_TOKEN` in the deployment environment; it takes precedence over the GUI setting. Keep tokens private and use only the access necessary for public release metadata. Verified cached releases remain available during temporary upstream failures; discovery resumes after provider backoff. Do not remove installed engines to recover the catalogue.
