@@ -99,6 +99,8 @@ See [Guide maintenance](docs/GUIDE_MAINTENANCE.md) for publishing and screenshot
 
 MakerVault software is licensed **AGPL-3.0-or-later** in the application repository. Third-party media retains its original licence and attribution.
 
+The integrated slicer projects are independent upstream works. Their source repositories and licences, together with the reviewed MakerVault OrcaSlicer source and build record, are linked from [Slicing engines and native profiles](docs/guide/slicer/engines.md#independent-slicer-projects-and-licences). Third-party engine binaries, logos, profile presets and bundled libraries retain their applicable upstream terms.
+
 - **General enquiries:** [maker@makervault.co.uk](mailto:maker@makervault.co.uk)
 - **Hardware and manufacturer partnerships:** [partnerships@makervault.co.uk](mailto:partnerships@makervault.co.uk) — [Development Partners programme](https://github.com/gavrd7/MakerVault/blob/main/DEVELOPMENT_PARTNERS.md)
 - **Support:** [support@makervault.co.uk](mailto:support@makervault.co.uk)
