@@ -25,7 +25,7 @@ sudo docker compose logs --tail=100 makervault
 If you pin `MAKERVAULT_IMAGE` in `.env`, change that value to the release you intend to run before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.4
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.7.7
 ```
 
 ## Upgrading with MakerVault Slicer
@@ -47,9 +47,11 @@ Installed native engine binaries and their registry persist in the separate engi
 
 **Older staging deployments:** the previous Compose overlays are retired. Before upgrading, identify your existing private `.env`, any `.slicer-staging.env`, Docker volumes and installed engine identities. Preserve everything and verify the combined release image and permissions before removing legacy services. Do not run `docker compose down -v`: it can erase database, media, keys and slicer engine storage.
 
+For **v1.7.7**, update the main MakerVault and combined slicer images as a matching released pair. The application upgrade does not automatically install a new native engine. To use Anycubic Slicer Next, select an approved native release through the engine manager; verified, pinned community packages can be offered when the official Anycubic Linux package is unavailable. Back up persistent engine storage, verify native profile search and run an offline test slice. Physical Anycubic printer/ACE submission is a separate unqualified workflow. See [Anycubic Slicer Next guidance](../slicer/anycubic.md).
+
 ## Verify your slicer after an update
 
-The paired MakerVault application and slicer images carry their own release identity, while native slicer engines remain in persistent engine storage. The same manager offers **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca and Elegoo Slicer**. No application upgrade silently replaces all active engine versions.
+The paired MakerVault application and slicer images carry their own release identity, while native slicer engines remain in persistent engine storage. The same manager offers **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca, Elegoo Slicer and Anycubic Slicer Next**. No application upgrade silently replaces all active engine versions.
 
 After updating the application and worker, check their health and open **View engine installations** to confirm installed/active versions. Open official profile search for the selected printer: it should use the active engine release and suggest a real matching machine preset where the native catalogue provides one. The **Generic** filament manufacturer option filters native profile results and does not create a new vendor. Inspect machine/nozzle and tool profiles before running a small test slice.
 
