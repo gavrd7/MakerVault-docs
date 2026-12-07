@@ -54,7 +54,7 @@ extra_javascript:
   - assets/guide-search.js
 extra:
   generator: false
-copyright: MakerVault · Guide for v1.7.4
+copyright: MakerVault · Guide for v1.7.7
 nav:
   - Welcome: index.md
   - Getting started:
@@ -70,6 +70,7 @@ nav:
       - Overview: slicer/index.md
       - Install and manage the slicer: slicer/installation.md
       - Engines and native profiles: slicer/engines.md
+      - Anycubic Slicer Next: slicer/anycubic.md
       - Prepare, paint and slice: slicer/workbench.md
       - Troubleshooting: slicer/troubleshooting.md
   - Using MakerVault:

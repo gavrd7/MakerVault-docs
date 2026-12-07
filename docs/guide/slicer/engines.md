@@ -1,6 +1,6 @@
 # Slicing engines and native profiles
 
-MakerVault supports **six independently managed native slicing engines**. Every engine uses the shared browser workbench, but machine, process and filament presets belong to the **particular engine and installed version**. A printer's manufacturer does not restrict which compatible slicer you can select.
+MakerVault supports **seven independently managed native slicing engines**. Every engine uses the shared browser workbench, but machine, process and filament presets belong to the **particular engine and installed version**. A printer's manufacturer does not restrict which compatible slicer you can select.
 
 | Engine | Native runtime and everyday use |
 | --- | --- |
@@ -10,6 +10,7 @@ MakerVault supports **six independently managed native slicing engines**. Every 
 | **PrusaSlicer** | Uses **official GPG-verified Flathub/OSTree** Prusa application content and its matching GNOME runtime, not a separately rebuilt MakerVault slicer. Existing installed versions remain available; qualification is version-specific. |
 | **Snapmaker Orca** | Native Snapmaker printer presets, shared painting and modifiers with U1-oriented software validation. A successful native slice is not proof of physical U1 tool pickup or start acknowledgement. |
 | **Elegoo Slicer** | Uses upstream native binaries and profiles, including tested **Centauri Carbon 2/CANVAS** workflows. **1.5.3.5** is a tested native compatibility release, not a fixed installation version. Some combined features remain conditional and physical CANVAS validation is separate. |
+| **Anycubic Slicer Next** | Prefers an exact approved official Ubuntu DEB, with separately identified reviewed, checksum-pinned community AppImages when the official source is unavailable. **2.0.0.7** has software-qualified native profiles, painting/modifiers and certain multi-material combinations; arbitrary combined features, stock manual flushing and physical ACE routing remain restricted. See [Anycubic Slicer Next](anycubic.md). |
 
 ## Install, switch and remove engines
 
@@ -41,6 +42,10 @@ For multi-material jobs, assign a real native filament preset to each logical to
 
 For Bambu Studio **02.09.01.70**, native regression tests include verified two-tool deposition, facet painting, seam/support/fuzzy behaviours, selected variable-layer bands, flushing and tower placement. Other releases require their own validation. For Elegoo **1.5.3.5**, verified painted masks, selected combined effects, flush requests and modifier geometries have specific native audits and constraints; a combination not admitted by the editor is not automatically safe to force.
 
+### Anycubic Slicer Next
+
+The initially reviewed community 2.0.0.7 binary supports individually evidenced offline colour, seam, support and fuzzy painting, layer schedules, modifiers, model-local tool assignments and specific multi-source configurations. Plain independently assigned models were tested with **5–16 logical tools**, which does not verify physical ACE feeders or any printer's actual spool slots. Stock manual directional flushing is not reliably honoured. Only the verified bounded alternative native tower-purge mode is allowed, where its profile, model and volume constraints are met. Different layer schedules with the prime tower enabled fail in the native executable, so this request remains blocked without silently changing your tower selection. Unsupported arbitrary combined features stay restricted. Read [the Anycubic-specific guide](anycubic.md).
+
 ### Prusa MMU, XL and INDX
 
 A **Prusa MMU** uses multiple logical filament tools through a single nozzle and typically requires compatible native wipe/prime tower behaviour. **XL and INDX-style independent-head** profiles expose actual head counts; do not assume a four-tool maximum or add an MMU wipe tower to an independent-head configuration.
@@ -63,8 +68,9 @@ MakerVault's slicer engine manager integrates independently maintained projects.
 | PrusaSlicer | [Source](https://github.com/prusa3d/PrusaSlicer) · [AGPL-3.0](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/LICENSE) |
 | Snapmaker Orca | [Source](https://github.com/Snapmaker/OrcaSlicer) · [AGPL-3.0](https://github.com/Snapmaker/OrcaSlicer/blob/v2.4.1/LICENSE.txt) |
 | ElegooSlicer | [Source](https://github.com/elegooofficial/ElegooSlicer) · [AGPL-3.0](https://github.com/elegooofficial/ElegooSlicer/blob/v1.5.3.5/LICENSE.txt) |
+| Anycubic Slicer Next | [Upstream source](https://github.com/ANYCUBIC-3D/AnycubicSlicerNext) · see the repository's [licence and attribution](https://github.com/ANYCUBIC-3D/AnycubicSlicerNext) for the selected release |
 
-MakerVault also tracks Anycubic Slicer Next and UltiMaker Cura as prospective integrations; naming a project here does not mean its engine is installed or available for release.
+**UltiMaker Cura** is under development and is not yet a released native engine. Do not confuse an open integration PR with an installable, qualified engine.
 
 **Reviewed OrcaSlicer binaries:** MakerVault distributes compatibility-modified Orca 2.5.0 and 2.5.3 builds to support Creality cut-retraction values while preserving the native printer profiles. Their exact upstream commits, modification, binary checksums, build instructions and source availability are documented in the [MakerVault corresponding-source record](https://github.com/gavrd7/MakerVault/blob/main/docs/development/orca-corresponding-source.md). The separate [third-party notices](https://github.com/gavrd7/MakerVault/blob/main/THIRD_PARTY_NOTICES.md) describe fonts, artwork, profiles and bundled runtime libraries. All independent material remains subject to its applicable terms.
 

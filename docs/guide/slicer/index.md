@@ -1,6 +1,6 @@
 # MakerVault Slicer
 
-MakerVault provides one browser-based workspace for **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca and Elegoo Slicer**. Install each native engine separately, choose matching printer/process/filament profiles, prepare and paint models, slice them with the actual engine and inspect the resulting G-code before saving or sending it to a printer.
+MakerVault provides one browser-based workspace for **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca, Elegoo Slicer and Anycubic Slicer Next**. Install each native engine separately, choose matching printer/process/filament profiles, prepare and paint models, slice them with the actual engine and inspect the resulting G-code before saving or sending it to a printer.
 
 The optional slicer runs in a separate `makervault-slicer` container within the standard four-container deployment. MakerVault's Model Library, filament/spool records, G-code Library and printer monitoring continue to work without an installed slicer engine.
 
@@ -19,7 +19,7 @@ The main [3D Printing guide](../using/printing.md) explains printer and filament
 
 Each engine has its **own version-specific machine, filament and process profiles**. The engine manager automatically reconciles active version and catalogue information when an engine is installed or switched; choosing a printer does not force a particular engine.
 
-The official profile browser can suggest a model from the selected known printer and offers a **Generic** filament-manufacturer filter. OrcaSlicer supports the reviewed MakerVault 2.5.3 binary alongside 2.5.0; PrusaSlicer uses publisher-signed Flathub content; Snapmaker Orca and Elegoo Slicer use the same workbench with their own native compatibility boundaries. See [engine and profile selection](engines.md).
+The official profile browser can suggest a model from the selected known printer and offers a **Generic** filament-manufacturer filter. OrcaSlicer supports the reviewed MakerVault 2.5.3 binary alongside 2.5.0; PrusaSlicer uses publisher-signed Flathub content; Snapmaker Orca, Elegoo Slicer and Anycubic Slicer Next use the same workbench with their own native compatibility boundaries. Anycubic's initially reviewed community 2.0.0.7 binary is qualified for specific offline effects, not printer or ACE hardware operation. See [engine and profile selection](engines.md).
 
 Supported native painting, modifiers, towers, variable layers and material mappings depend on the engine, exact release, printer topology and feature combination. **Slicing is not printing:** finished G-code must be reviewed, and physical upload/start is always separate and explicitly authorised. Native software tests do not certify all printer firmware or hardware behaviour.
 

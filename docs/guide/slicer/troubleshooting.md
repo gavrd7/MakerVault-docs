@@ -55,6 +55,16 @@ Source-geometry thumbnails are independent of real tool and material mapping. If
 
 Choose the active verified native Prusa release, then match its printer profile (MMU, XL or INDX), nozzle, source catalogue, process profile and all selected logical filament tools. Saved drafts retain their original source/version identity. For MMU, verify the purge tower is present and that the requested material changes match genuine tool paths; for independent heads, do not apply MMU-only tower assumptions. If a slice fails after adding multiple painting effects or modifier volumes, simplify the combination to isolate the incompatible native request; never remove printer safety/audit checks or silently discard a MakerVault edit. Physical PrusaLink start validation is separate from successful offline slicing.
 
+## Anycubic Slicer Next diagnostic checklist
+
+If Anycubic does not appear in the engine manager, verify the **v1.7.7 application and combined slicer images**, confirm the worker/installer connection, and inspect the source-labelled release catalogue. When the official DEB publisher endpoint is unavailable, only independently reviewed and checksum-pinned community artifacts are eligible. A successful download or native startup cannot substitute for exact-binary feature qualification. Re-check active installed source identity, native printer/process/filament profiles and bed artwork fallback before retrying the slice.
+
+If **painting, modifiers or multiple materials** are unavailable, check the exact installed version and the specific operation or compound job. MakerVault may admit a successful individual effect while rejecting an unqualified mixed edit. A 5–16 logical material *offline* receipt is not evidence of physical ACE slot routing.
+
+If a native job with **different per-object layer schedules and prime tower enabled** is refused (native exit 205 on reviewed 2.0.0.7), choose compatible schedules or explicitly turn off the tower when permitted; MakerVault will not change the setting silently. Stock manual directional flushing values may be ignored by the native executable; do not bypass the restriction. A separately verified alternative tower-purge route is allowed only for its bounded qualifying settings.
+
+Do not infer real printer submission permissions from successful Anycubic offline G-code. See [Anycubic Slicer Next](anycubic.md) and [hardware acceptance issue #37](https://github.com/gavrd7/MakerVault/issues/37).
+
 ## Official catalogue version mismatch
 
 The profile browser follows the actual **active installed release**, with a cached engine version allowing a prompt modal opening. Installing a different version without activating it does not change the profile source. Use **View engine installations → Switch** to select the intended version; MakerVault refreshes capabilities and profile catalogues after the change. Older saved drafts and native profiles retain their original version identity. Never relabel an incompatible native preset as another release. If the catalogue is absent, inspect the official upstream source and installer availability, not only the workspace selection.
