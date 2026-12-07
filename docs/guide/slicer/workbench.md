@@ -1,6 +1,6 @@
 # Prepare, paint and slice models
 
-The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca and Elegoo Slicer** share the same desktop/mobile workbench, with each engine retaining its own native profiles and topology-specific restrictions.
+The MakerVault Slicer workspace lets you prepare model geometry and choose native slicer settings inside MakerVault. **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca, Elegoo Slicer and Anycubic Slicer Next** share the same desktop/mobile workbench, with each engine retaining its own native profiles and topology-specific restrictions.
 
 ## From a model to G-code
 
@@ -53,6 +53,8 @@ You can use the shared paint, model-selection, modifier, support-enforcer, seam 
 When you install, remove or activate another native engine release, the workbench refreshes the active version, supported capabilities and native profile choices. **Search official profiles** uses the actual active installed release, not just a previously selected label. For a known printer it suggests an unambiguous matching manufacturer/model; for filament presets, the selected printer model prefills the editable search field and **Generic** filters real native catalogues across manufacturers without discarding upstream source information. Internal parent presets are hidden from search, but their inheritance remains available.
 
 Check the printer/nozzle and print process after a version change. Re-import compatible profiles if needed; never rename an old engine's preset to make it appear native to a different version. OrcaSlicer 2.5.0 and reviewed 2.5.3 can both be retained and activated independently.
+
+For Anycubic Slicer Next, native painting, modifiers, material assignments and prime-tower combinations require exact-binary qualification. Software-verified plain models can use as many as 16 logical material tools, but this does not verify physical ACE feeder mapping. The reviewed 2.0.0.7 native CLI rejects different per-object variable-layer schedules when the prime tower is enabled; do not silently turn it off. Stock manual directional flushing is not honoured; only a separately verified, narrowly bounded alternative tower-purge mode can be used. See [Anycubic Slicer Next](anycubic.md) before choosing unusual combinations.
 
 ## G-code inspection and printing
 
