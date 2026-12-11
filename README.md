@@ -5,7 +5,7 @@
 <h1 align="center">MakerVault User Guide</h1>
 
 <p align="center">
-  The user guide for <strong>MakerVault v1.7.7</strong> — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
+  The user guide for <strong>MakerVault v1.8.1</strong> — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
 </p>
 
 <p align="center">
@@ -33,12 +33,12 @@ You can manage electronic boards and components, create projects and bills of ma
 | --- | --- |
 | **Projects and electronics** | Organise projects, boards, components, physical inventory, BOM allocations, technical files and wiring diagrams. |
 | **3D printing** | Manage printers, filament, physical/reusable spools, models, print history and printed parts. Monitor supported printers and camera feeds. |
-| **MakerVault Slicer** | Prepare STL/3MF models using independently installed **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca, Elegoo Slicer or Anycubic Slicer Next**. Use compatible native profiles, object settings, multi-tool painting, modifiers, supports and engine-specific tools, then review G-code before printing. |
+| **MakerVault Slicer** | Prepare STL/3MF models using independently installed **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca, Elegoo Slicer, Anycubic Slicer Next and UltiMaker Cura**. Use compatible native profiles, object settings, multi-tool painting, modifiers, supports and engine-specific tools, then review G-code before printing. |
 | **G-code Library** | Keep private G-code files, inspect their metadata and preview, browse supported printer files, and explicitly upload or start compatible jobs. |
 | **MakerTags and connected devices** | Generate QR/NFC identifiers, link physical items to records and use a paired RFID/NFC terminal for supported tag workflows. |
 | **Accounts and administration** | Manage users, permissions, secure sign-in options, HTTPS, integrations, storage, backups and restoration. |
 
-The shared slicer installer manages active engine versions, verified native profile catalogues and compatible printer, filament and process settings. Release discovery uses persistent verified metadata and automatic provider backoff; an optional GitHub token increases API quota without being required. Official profile search hides internal parents and prefills the editable printer model for filament searches. OrcaSlicer provides the reviewed **2.5.3** compatibility build alongside **2.5.0** for rollback. PrusaSlicer installs unmodified publisher binaries from GPG-verified Flathub/OSTree. Anycubic Slicer Next v2.0.0.7 has independently qualified offline capabilities using a reviewed, checksum-pinned community package when the official publisher package is unavailable; physical Anycubic ACE routing and printer submission remain unverified. For engine-specific restrictions, read [engines and native profiles](docs/guide/slicer/engines.md).
+The shared slicer installer manages active engine versions, verified native profile catalogues and compatible printer, filament and process settings. Release discovery uses persistent verified metadata and automatic provider backoff; an optional GitHub token increases API quota without being required. Official profile search hides internal parents and prefills the editable printer model for filament searches. OrcaSlicer provides the reviewed **2.5.3** compatibility build alongside **2.5.0** for rollback. PrusaSlicer installs unmodified publisher binaries from GPG-verified Flathub/OSTree. Anycubic Slicer Next v2.0.0.7 has independently qualified offline capabilities using a reviewed, checksum-pinned community package when the official publisher package is unavailable; physical Anycubic ACE routing and printer submission remain unverified. UltiMaker Cura runs the official signed native Linux AMD64 runtime behind the same Workbench, profile search and private G-code Library. See the [Cura guide](docs/guide/slicer/cura.md). For engine-specific restrictions, read [engines and native profiles](docs/guide/slicer/engines.md).
 
 Native slicer-engine compatibility varies by engine, profile, printer and firmware. Slicing and printer submission are separate actions: MakerVault does not automatically start a print just because G-code was generated.
 

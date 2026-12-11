@@ -57,13 +57,22 @@ Choose the active verified native Prusa release, then match its printer profile 
 
 ## Anycubic Slicer Next diagnostic checklist
 
-If Anycubic does not appear in the engine manager, verify the **v1.7.7 application and combined slicer images**, confirm the worker/installer connection, and inspect the source-labelled release catalogue. When the official DEB publisher endpoint is unavailable, only independently reviewed and checksum-pinned community artifacts are eligible. A successful download or native startup cannot substitute for exact-binary feature qualification. Re-check active installed source identity, native printer/process/filament profiles and bed artwork fallback before retrying the slice.
+If Anycubic does not appear in the engine manager, verify the **matching application and slicer release images**, confirm the worker/installer connection, and inspect the source-labelled release catalogue. When the official DEB publisher endpoint is unavailable, only independently reviewed and checksum-pinned community artifacts are eligible. A successful download or native startup cannot substitute for exact-binary feature qualification. Re-check active installed source identity, native printer/process/filament profiles and bed artwork fallback before retrying the slice.
 
 If **painting, modifiers or multiple materials** are unavailable, check the exact installed version and the specific operation or compound job. MakerVault may admit a successful individual effect while rejecting an unqualified mixed edit. A 5–16 logical material *offline* receipt is not evidence of physical ACE slot routing.
 
 If a native job with **different per-object layer schedules and prime tower enabled** is refused (native exit 205 on reviewed 2.0.0.7), choose compatible schedules or explicitly turn off the tower when permitted; MakerVault will not change the setting silently. Stock manual directional flushing values may be ignored by the native executable; do not bypass the restriction. A separately verified alternative tower-purge route is allowed only for its bounded qualifying settings.
 
 Do not infer real printer submission permissions from successful Anycubic offline G-code. See [Anycubic Slicer Next](anycubic.md) and [hardware acceptance issue #37](https://github.com/gavrd7/MakerVault/issues/37).
+
+## UltiMaker Cura diagnostic checklist
+
+- If Cura is unavailable, confirm the application and slicer images are a matching released pair, the server runs the Linux AMD64 slicer image, and an administrator installed and activated an official signed Cura runtime.
+- If a nozzle, filament or process is missing, re-open **Search official profiles** and check the active version and exact native printer profile. A similarly named model or an identically named profile from another engine is not interchangeable.
+- If a slice completes without the expected support paths, inspect the layers in the G-code viewer. Check support placement, overhang clearance, brush selection and Normal versus Tree support in the selected native profile. A visible brush region does not guarantee that Cura can place a support there.
+- If **Uninstall** is unavailable, check administrator access and wait for any queued or running jobs on that version to finish. Do not delete the runtime from disk.
+
+See [UltiMaker Cura](cura.md) for workflows and native limits.
 
 ## Official catalogue version mismatch
 

@@ -1,6 +1,6 @@
 # Slicing engines and native profiles
 
-MakerVault supports **seven independently managed native slicing engines**. Every engine uses the shared browser workbench, but machine, process and filament presets belong to the **particular engine and installed version**. A printer's manufacturer does not restrict which compatible slicer you can select.
+MakerVault supports **eight independently managed native slicing engines**. Every engine uses the shared browser workbench, but machine, process and filament presets belong to the **particular engine and installed version**. A printer's manufacturer does not restrict which compatible slicer you can select.
 
 | Engine | Native runtime and everyday use |
 | --- | --- |
@@ -11,6 +11,7 @@ MakerVault supports **seven independently managed native slicing engines**. Ever
 | **Snapmaker Orca** | Native Snapmaker printer presets, shared painting and modifiers with U1-oriented software validation. A successful native slice is not proof of physical U1 tool pickup or start acknowledgement. |
 | **Elegoo Slicer** | Uses upstream native binaries and profiles, including tested **Centauri Carbon 2/CANVAS** workflows. **1.5.3.5** is a tested native compatibility release, not a fixed installation version. Some combined features remain conditional and physical CANVAS validation is separate. |
 | **Anycubic Slicer Next** | Prefers an exact approved official Ubuntu DEB, with separately identified reviewed, checksum-pinned community AppImages when the official source is unavailable. **2.0.0.7** has software-qualified native profiles, painting/modifiers and certain multi-material combinations; arbitrary combined features, stock manual flushing and physical ACE routing remain restricted. See [Anycubic Slicer Next](anycubic.md). |
+| **UltiMaker Cura** | The installer verifies the official publisher signature for compatible Linux AMD64 runtimes. Cura uses MakerVault’s shared Workbench, version-matched profiles and private G-code Library. See [UltiMaker Cura](cura.md). |
 
 ## Install, switch and remove engines
 
@@ -69,8 +70,7 @@ MakerVault's slicer engine manager integrates independently maintained projects.
 | Snapmaker Orca | [Source](https://github.com/Snapmaker/OrcaSlicer) · [AGPL-3.0](https://github.com/Snapmaker/OrcaSlicer/blob/v2.4.1/LICENSE.txt) |
 | ElegooSlicer | [Source](https://github.com/elegooofficial/ElegooSlicer) · [AGPL-3.0](https://github.com/elegooofficial/ElegooSlicer/blob/v1.5.3.5/LICENSE.txt) |
 | Anycubic Slicer Next | [Upstream source](https://github.com/ANYCUBIC-3D/AnycubicSlicerNext) · see the repository's [licence and attribution](https://github.com/ANYCUBIC-3D/AnycubicSlicerNext) for the selected release |
-
-**UltiMaker Cura** is under development and is not yet a released native engine. Do not confuse an open integration PR with an installable, qualified engine.
+| UltiMaker Cura / CuraEngine | [Cura source](https://github.com/Ultimaker/Cura) · [LGPL-3.0](https://github.com/Ultimaker/Cura/blob/main/LICENSE) · [CuraEngine source](https://github.com/Ultimaker/CuraEngine) · [AGPL-3.0](https://github.com/Ultimaker/CuraEngine/blob/main/LICENSE) |
 
 **Reviewed OrcaSlicer binaries:** MakerVault distributes compatibility-modified Orca 2.5.0 and 2.5.3 builds to support Creality cut-retraction values while preserving the native printer profiles. Their exact upstream commits, modification, binary checksums, build instructions and source availability are documented in the [MakerVault corresponding-source record](https://github.com/gavrd7/MakerVault/blob/main/docs/development/orca-corresponding-source.md). The separate [third-party notices](https://github.com/gavrd7/MakerVault/blob/main/THIRD_PARTY_NOTICES.md) describe fonts, artwork, profiles and bundled runtime libraries. All independent material remains subject to its applicable terms.
 

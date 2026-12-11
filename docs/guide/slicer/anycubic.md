@@ -1,12 +1,12 @@
 # Anycubic Slicer Next in MakerVault
 
-MakerVault **v1.7.7** adds **Anycubic Slicer Next** to its shared, browser-based slicer workspace. The engine is installed and managed independently. Its native printer, process and filament profiles can be selected for compatible printers, including printers made by other manufacturers.
+MakerVault offers **Anycubic Slicer Next** to its shared, browser-based slicer workspace. The engine is installed and managed independently. Its native printer, process and filament profiles can be selected for compatible printers, including printers made by other manufacturers.
 
 **Scope:** the initial integration qualifies **offline native slicing**, not physical Anycubic printer operation or ACE feeder/slot routing. A successfully generated G-code file is not proof that a printer or multi-material feeder can execute it. See [hardware validation issue #37](https://github.com/gavrd7/MakerVault/issues/37).
 
 ## Install the native engine
 
-1. Make sure your deployment uses the matching MakerVault **v1.7.7 application and combined slicer images**. Follow [Slicer installation](installation.md) and [Upgrading MakerVault](../administration/updates.md).
+1. Make sure your deployment uses the matching MakerVault **application and slicer release images**. Follow [Slicer installation](installation.md) and [Upgrading MakerVault](../administration/updates.md).
 2. Open **MakerVault Slicer → View engine installations**, then choose **Anycubic Slicer Next**.
 3. Inspect the version and **source label**. MakerVault prefers the publisher's official Ubuntu DEB where available and independently verifiable. If the official release source is unavailable, an explicitly reviewed **community AppImage** may be offered as a separately identified fallback.
 4. Install the approved version; select it using **Switch** when necessary. Other versions and previously installed engines are not silently removed, downgraded or overwritten.
