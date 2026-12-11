@@ -23,7 +23,9 @@ The engine manager keeps the active native version and official profile catalogu
 
 See the dedicated [MakerVault Slicer guide](../slicer/index.md), [installation](../slicer/installation.md) and [engine/profile management](../slicer/engines.md). Slicing does not start a print or automatically deduct spool stock.
 
-**Anycubic Slicer Next:** v1.7.7 adds separately qualified offline slicing, native installed profiles and bed artwork with a procedural fallback. Physical Anycubic ACE feeder/slot assignment and printer submission are not certified by an offline slice. See [engine compatibility](../slicer/anycubic.md).
+**Anycubic Slicer Next:** Supports compatible offline slicing, native installed profiles and bed artwork with a procedural fallback. Physical Anycubic ACE feeder/slot assignment and printer submission are not certified by an offline slice. See [engine compatibility](../slicer/anycubic.md).
+
+**UltiMaker Cura:** Install the signed engine in MakerVault, then use the shared Workbench to choose profiles, slice and inspect G-code. A compatible single-tool job can use the standard confirmed printer connection workflow. See [UltiMaker Cura](../slicer/cura.md).
 
 ## G-code library and printing from MakerVault
 

@@ -1,6 +1,6 @@
 # G-code library and printer submission
 
-MakerVault stores and inspects **plain-text G-code** alongside your workshop files and 3D models. When a compatible printer connection is configured, you can transfer a G-code file without starting it, explicitly upload and start it, or start a file already on the printer. **Slicing still takes place in your slicer**; MakerVault is not a slicing engine.
+MakerVault stores and inspects **plain-text G-code** alongside your workshop files and 3D models. When a compatible printer connection is configured, you can transfer a G-code file without starting it, explicitly upload and start it, or start a file already on the printer. [MakerVault Slicer](../slicer/index.md) runs the selected native engine; sending its G-code to a printer uses your separately configured MakerVault connection.
 
 ## Save, inspect and organise G-code
 
@@ -48,6 +48,8 @@ MakerVault inspects available source metadata and the target printer identity. A
 
 Files containing known hazardous firmware-control constructs or exceeding supported inspection limits may be refused. Check filament, temperatures, bed clearance, nozzle and firmware in your slicer before starting any job.
 
+For MakerVault-generated Cura output, transfer requires a completed, owned single-tool job with verifiable machine provenance. The original owned printer must match the signed native model and, if explicitly selected, its nozzle size. Unknown or mismatched profiles and Cura jobs requiring multi-tool feeder mapping cannot use direct submission. These files remain available for review in the private Library; a successful slice is not hardware qualification.
+
 ### Creality K1 single-spool printing
 
 Native stock-LAN file browsing and a print-start command were physically tested on a clean K1 installation. The older modified K1 installation repeatedly rebooted when printing was requested by both native controls and the printer touchscreen; the same printer started successfully after a clean firmware installation. That observation does **not** mean every K1 firmware build or configuration is known to be compatible.
@@ -87,7 +89,7 @@ See [Printer camera feeds](../integrations/printer-cameras.md), [Troubleshooting
 
 ## Current limitations
 
-- No integrated slicer, printer-side arbitrary G-code console, or automatic spool-stock deduction from estimates.
+- No printer-side arbitrary G-code console or automatic spool-stock deduction from estimates.
 - Analysis and preview cover bounded **plain-text** G-code, not binary or manufacturer-packed print formats.
 - Other printer vendors, firmware releases, CFS variants and some camera routes remain experimental or unsupported even where mock/API tests exist.
 - A successful file transfer or command dispatch does not guarantee completed printing; monitor the job and final print history.
