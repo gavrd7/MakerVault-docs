@@ -25,8 +25,8 @@ sudo docker compose logs --tail=100 makervault
 If you pin release images in `.env`, use the same release tag for both the application and slicer before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.8.1
-MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.8.1
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.8.5
+MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.8.5
 ```
 
 ## Upgrading with MakerVault Slicer
