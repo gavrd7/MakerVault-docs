@@ -5,7 +5,7 @@
 <h1 align="center">MakerVault User Guide</h1>
 
 <p align="center">
-  The user guide for <strong>MakerVault v1.8.1</strong> — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
+  The user guide for <strong>MakerVault v1.8.5</strong> — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
 </p>
 
 <p align="center">
@@ -31,7 +31,8 @@ You can manage electronic boards and components, create projects and bills of ma
 
 | Area | What you can do |
 | --- | --- |
-| **Projects and electronics** | Organise projects, boards, components, physical inventory, BOM allocations, technical files and wiring diagrams. |
+| **Projects and electronics** | Organise projects, boards, components, physical inventory, BOM allocations, technical files and wiring diagrams. Clone projects, reuse project and BOM templates, and review alternatives from available stock. |
+| **Incoming stock** | Track supplier orders and deliveries, record partial receipts and returns, and keep invoices and courier tracking with the order. |
 | **3D printing** | Manage printers, filament, physical/reusable spools, models, print history and printed parts. Monitor supported printers and camera feeds. |
 | **MakerVault Slicer** | Prepare STL/3MF models using independently installed **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca, Elegoo Slicer, Anycubic Slicer Next and UltiMaker Cura**. Use compatible native profiles, object settings, multi-tool painting, modifiers, supports and engine-specific tools, then review G-code before printing. |
 | **G-code Library** | Keep private G-code files, inspect their metadata and preview, browse supported printer files, and explicitly upload or start compatible jobs. |
@@ -63,7 +64,7 @@ The following chapters explain specific tasks in more detail:
 
 ## Using the guide
 
-The published guide at **https://gavrd7.github.io/MakerVault-docs/** is arranged by task rather than by historical release. Start with [installation](docs/guide/getting-started/install.md), then use the relevant chapters for [3D Printing](docs/guide/using/printing.md), [models](docs/guide/using/models.md), [G-code and print submission](docs/guide/using/gcode-and-print-submission.md), [MakerTags](docs/guide/using/maker-tags.md), [connected devices](docs/guide/using/connected-devices.md) and [terminal interoperability](docs/guide/using/terminal-interoperability.md).
+The published guide at **https://gavrd7.github.io/MakerVault-docs/** is arranged by task rather than by historical release. Start with [installation](docs/guide/getting-started/install.md), then use the relevant chapters for [projects and BOMs](docs/guide/using/projects.md), [inventory and incoming purchases](docs/guide/using/inventory.md), [3D Printing](docs/guide/using/printing.md), [models](docs/guide/using/models.md), [G-code and print submission](docs/guide/using/gcode-and-print-submission.md), [MakerTags](docs/guide/using/maker-tags.md), [connected devices](docs/guide/using/connected-devices.md) and [terminal interoperability](docs/guide/using/terminal-interoperability.md).
 
 The application and documentation have separate repositories:
 
