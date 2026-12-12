@@ -101,8 +101,8 @@ Leave the storage values at their defaults for named volumes. Leave `DJANGO_DEBU
 To pin MakerVault to one published version, optionally add:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.8.1
-MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.8.1
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.8.5
+MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.8.5
 ```
 
 If that setting is omitted, Compose uses `ghcr.io/gavrd7/makervault:latest`.
@@ -131,7 +131,7 @@ The normal installation starts **four separate containers**: MakerVault, `makerv
 
 Set distinct private worker and installer tokens in `.env`. The slicer image containing the storage migration prepares ordinary root-owned bind mounts and named volumes at startup; the stack has exactly four services. Use [the separate slicer guide](../slicer/installation.md) to install and select your native engine.
 
-The release workflow automatically publishes the MakerVault and combined slicer images for `v1.8.1`, and includes the slicer's verified digest in the application image. The deployment uses the combined `ghcr.io/gavrd7/makervault-slicer:1.8.1` image. The earlier `makervault-slicer:0.1.0` image is incompatible with the combined entry point.
+The release workflow automatically publishes the MakerVault and combined slicer images for `v1.8.5`, and includes the slicer's verified digest in the application image. The deployment uses the combined `ghcr.io/gavrd7/makervault-slicer:1.8.5` image. The earlier `makervault-slicer:0.1.0` image is incompatible with the combined entry point.
 
 ## 5. Set up the first administrator
 

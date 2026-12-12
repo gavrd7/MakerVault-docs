@@ -30,7 +30,7 @@ Instead of keeping board details in browser bookmarks, stock counts in a spreads
 <div class="guide-grid" markdown>
 <div class="guide-card" markdown>
 ### What it manages
-Boards and components, physical inventory, projects and BOMs, files and revisions, wiring diagrams, printers, catalogue-matched filament products and physical spools, models, print history, printed parts and physical Maker Tags.
+Boards and components, physical inventory and incoming purchases, projects and reusable BOM templates, files and revisions, wiring diagrams, printers, catalogue-matched filament products and physical spools, models, print history, printed parts and physical Maker Tags.
 </div>
 <div class="guide-card" markdown>
 ### How it works
