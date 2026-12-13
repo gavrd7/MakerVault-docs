@@ -54,7 +54,7 @@ extra_javascript:
   - assets/guide-search.js
 extra:
   generator: false
-copyright: MakerVault · Guide for v1.8.5
+copyright: MakerVault · Guide for v1.9.0
 nav:
   - Welcome: index.md
   - Getting started:
@@ -76,6 +76,7 @@ nav:
       - Troubleshooting: slicer/troubleshooting.md
   - Using MakerVault:
       - Find your way around: using/navigation.md
+      - Workshop notifications: using/notifications.md
       - Boards and components: using/catalogue.md
       - Physical inventory: using/inventory.md
       - Projects and bills of materials: using/projects.md
