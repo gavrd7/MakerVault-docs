@@ -10,6 +10,8 @@ Learn to install MakerVault, record what you own and bring your projects, files 
 [MakerVault Slicer guide](slicer/index.md)
 </div>
 
+[Choose workshop alerts](using/notifications.md) · [Set up email and password recovery](advanced/email.md)
+
 !!! info "MakerVault Slicer"
     MakerVault uses a separate `makervault-slicer` service with **OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer, Snapmaker Orca, Elegoo Slicer, Anycubic Slicer Next and UltiMaker Cura**. The native engines are installed and verified separately. The shared workbench provides compatible printer, process and filament profiles, painting, model preparation, G-code review and explicit printer submission.
 

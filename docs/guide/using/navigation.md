@@ -40,3 +40,5 @@ Use the shell search to locate a record, or open Search for filters. Maker Tags 
   ![Universal Search page with record-type filters and results.](../assets/screenshots/search-universal.png)
   <figcaption>Universal Search can query private workspace records and shared catalogues together.</figcaption>
 </figure>
+
+Open the header bell to check recent alerts and delivery results. [Choose events and notification providers](notifications.md).

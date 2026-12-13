@@ -99,3 +99,7 @@ A superuser can change roles under **Settings → Users & storage → Users** at
 Legacy Editor and Viewer group permissions remain supported. Access to server-wide settings is checked by the backend, not just hidden in the interface. A user should reload the app after a role change to refresh navigation.
 
 
+
+## Email and alerts
+
+Existing SMTP settings in `.env` continue to apply until an administrator saves an override. [Test email delivery](../advanced/email.md) before relying on password resets. Each user must [select channels and events](../using/notifications.md) to start receiving alerts.
