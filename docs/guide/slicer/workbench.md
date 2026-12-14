@@ -6,12 +6,18 @@ The MakerVault Slicer workspace lets you prepare model geometry and choose nativ
 
 1. Open **MakerVault Slicer**, select an installed engine/version, and choose a printer and compatible native machine/process/filament profiles.
 2. Add STL/3MF models from the Model Library or by uploading them. Review scale and placement; move, rotate, scale and arrange models on the build plate.
-3. Choose the build plate, nozzle and material colours/tools. Use the object tree to select the part or region to edit.
+3. Check the build plate, nozzle and material colours/tools. Use the object tree to select the part or region to edit.
 4. In **Basic** or **Advanced** print settings, edit supported global/per-object options. Create a custom process profile to preserve manufacturer defaults.
 5. When supported for the current engine/topology, use colour painting, support enforcer/blocker regions, seam painting, fuzzy skin, variable-layer-height controls, directional flushing or prime-tower position. Assign real native filament profiles to each tool.
 6. Choose **Save draft**, **Quick slice** or **Slice**. In interactive preparation, select **Slice and preview** to run the verified native binary.
 7. Inspect G-code/toolpaths, material assignments, time/filament estimates, temperature metadata, supports and purge/prime tower. Correct any unsafe or incompatible settings before proceeding.
 8. Explicitly save G-code in the library or choose a supported printer transfer/start action with final confirmation. Nothing is sent automatically.
+
+## Build plate selection
+
+For OrcaSlicer, Creality Print, Bambu Studio, Snapmaker Orca, Elegoo Slicer and Anycubic Slicer Next, MakerVault selects the default declared by the current printer profile when it can verify one. Check that the selected surface matches the plate fitted to your printer. If MakerVault cannot find a default, choose the fitted plate from the available options or select a compatible printer profile that declares one. You can still save a draft before making that choice, but **Quick slice** and **Slice** wait until the build plate is resolved.
+
+The selection tells the engine which bed temperatures to use; it does not identify the hardware fitted to your printer. PrusaSlicer and UltiMaker Cura continue to use their native profile settings.
 
 ## Workbench actions
 

@@ -25,8 +25,8 @@ sudo docker compose logs --tail=100 makervault
 If you pin release images in `.env`, use the same release tag for both the application and slicer before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.9.0
-MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.9.0
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.9.1
+MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.9.1
 ```
 
 ## Upgrading with MakerVault Slicer
@@ -67,6 +67,10 @@ Sign in, confirm the version, open a project, download a private file and inspec
 ## If an update fails
 
 Read the application logs first. Preserve the original backup and avoid repeated destructive experiments. If you need to return to an earlier version, restore the matching database, files, key and configuration with that earlier application version on a clean target. Older code may not understand an upgraded database.
+
+## After upgrading to v1.9.1
+
+Your account keeps the Original palette in Dark mode until you choose otherwise. Open [Settings → Appearance](../using/navigation.md#change-your-appearance) to try a different mode or palette. If you reopen an older slicer draft and its build plate cannot be resolved, [review the fitted build plate](../slicer/workbench.md#build-plate-selection) before slicing.
 
 ## After upgrading to v1.9.0
 
