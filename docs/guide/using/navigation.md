@@ -12,10 +12,21 @@
 | Projects | Build notes, BOMs, allocated stock, files and repository links |
 | 3D Printing | Printers, cameras, filament products, spools, models, print records and retained printed parts |
 | Files | Uploaded assets, including files with no project |
-| Settings | Administrative schedules, integrations and account/storage controls, according to permissions |
+| Settings | Personal appearance, plus administrative schedules, integrations and account/storage controls according to permissions |
 | About | Version, application information and media attribution |
 
 The lower navigation area links to **Administration**, **Account & Security** and **Sign out**. Administration opens Django's management interface and requires suitable permissions; ordinary workshop tasks use the main application.
+
+On a wide layout, the sidebar shows icons next to its labels. The mobile navigation stays text-only to leave more room.
+
+## Change your appearance
+
+1. Open **Settings → Appearance**.
+2. Choose a **Colour mode**: **Light**, **Dark** or **Follow device**. Follow device reacts to your system's light or dark setting while MakerVault is open.
+3. Choose a **Colour palette**: **Original**, **Ocean**, **Plum**, **Forest**, **Ember**, **Graphite** or **Midnight**. You can change the palette without changing the mode.
+4. Review the live preview, then select **Save appearance**. Select **Cancel preview** or leave Appearance to discard unsaved choices. **Reset to default** saves the Original palette in Dark mode.
+
+Your saved choice follows your account on the same MakerVault installation. It does not change the sign-in screen, printer status colours, filament swatches or model and toolpath previews. Accounts start with the Original palette in Dark mode.
 
 ## Tables and detail views
 
