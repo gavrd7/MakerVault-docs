@@ -25,8 +25,8 @@ sudo docker compose logs --tail=100 makervault
 If you pin release images in `.env`, use the same release tag for both the application and slicer before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.9.3
-MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.9.3
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.9.4
+MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.9.4
 ```
 
 ## Upgrading with MakerVault Slicer
@@ -67,6 +67,10 @@ Sign in, confirm the version, open a project, download a private file and inspec
 ## If an update fails
 
 Read the application logs first. Preserve the original backup and avoid repeated destructive experiments. If you need to return to an earlier version, restore the matching database, files, key and configuration with that earlier application version on a clean target. Older code may not understand an upgraded database.
+
+## After upgrading to v1.9.4
+
+Update both MakerVault and `makervault-slicer` to the matching v1.9.4 images. The hotfix lets the restricted installer read Cura’s bundled signature verification key again. It also fixes discovery of releases with dotted version tags for PrusaSlicer and, when matched dynamically, Creality Print, Bambu Studio, Snapmaker Orca and Elegoo Slicer. Existing engine installations and pinned versions are not changed. If an install failed in v1.9.3, retry it in **View engine installations** once both services are updated.
 
 ## After upgrading to v1.9.3
 
