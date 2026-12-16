@@ -4,7 +4,7 @@ MakerVault supports **eight independently managed native slicing engines**. Ever
 
 | Engine | Native runtime and everyday use |
 | --- | --- |
-| **OrcaSlicer** | Reviewed MakerVault compatibility binaries **2.5.0** and **2.5.3** can coexist. Use the engine manager to install, activate or roll back. The reviewed 2.5.3 binary includes a targeted upstream compatibility change; ordinary upstream AppImages are not automatically equivalent. |
+| **OrcaSlicer** | Reviewed MakerVault compatibility binaries **2.5.0**, **2.5.3** and **2.5.4** can coexist. Use the engine manager to install, activate or roll back. The reviewed [2.5.4 build](https://github.com/gavrd7/MakerVault/releases/tag/orcaslicer-2.5.4-mv1) supports the stock K2 30 mm cut-retraction setting; ordinary upstream AppImages are not automatically equivalent. |
 | **Creality Print** | Installed independently from approved native releases. Select a native machine, print-process and filament set matching the printer and CFS/tool arrangement. |
 | **Bambu Studio** | Installed from approved native releases with version-matched profiles. Multi-tool painting, layer schedules, flushing and towers depend on the qualified native release and printer topology. |
 | **PrusaSlicer** | Uses **official GPG-verified Flathub/OSTree** Prusa application content and its matching GNOME runtime, not a separately rebuilt MakerVault slicer. Existing installed versions remain available; qualification is version-specific. |
@@ -18,7 +18,7 @@ MakerVault supports **eight independently managed native slicing engines**. Ever
 Open **MakerVault Slicer → View engine installations**. Choose an engine and a published compatible version, then use **Install**, **Update**, **Switch** or **Uninstall** as appropriate. The engine manager reports installed versions and the active version; each operation affects only the selected engine.
 
 - A new engine is not installed automatically merely because its name appears in the catalogue. New or updated releases must pass their own integrity and native compatibility checks.
-- Previously installed versions can remain available for rollback, subject to stored identity verification. OrcaSlicer 2.5.0 is retained alongside 2.5.3 rather than silently replaced.
+- Previously installed versions can remain available for rollback, subject to stored identity verification. Installing 2.5.4 does not replace your active OrcaSlicer version.
 - The engine manager refreshes available capabilities and native profile selections after an installation, switch, update or removal. Reopen the profile browser if a particular dropdown is already open while an installation finishes.
 - Engine versions, saved machine/process/filament profiles, saved drafts, source models and previously generated G-code are separate. Uninstalling a native engine does not delete all those records.
 
@@ -72,7 +72,7 @@ MakerVault's slicer engine manager integrates independently maintained projects.
 | Anycubic Slicer Next | [Upstream source](https://github.com/ANYCUBIC-3D/AnycubicSlicerNext) · see the repository's [licence and attribution](https://github.com/ANYCUBIC-3D/AnycubicSlicerNext) for the selected release |
 | UltiMaker Cura / CuraEngine | [Cura source](https://github.com/Ultimaker/Cura) · [LGPL-3.0](https://github.com/Ultimaker/Cura/blob/main/LICENSE) · [CuraEngine source](https://github.com/Ultimaker/CuraEngine) · [AGPL-3.0](https://github.com/Ultimaker/CuraEngine/blob/main/LICENSE) |
 
-**Reviewed OrcaSlicer binaries:** MakerVault distributes compatibility-modified Orca 2.5.0 and 2.5.3 builds to support Creality cut-retraction values while preserving the native printer profiles. Their exact upstream commits, modification, binary checksums, build instructions and source availability are documented in the [MakerVault corresponding-source record](https://github.com/gavrd7/MakerVault/blob/main/docs/development/orca-corresponding-source.md). The separate [third-party notices](https://github.com/gavrd7/MakerVault/blob/main/THIRD_PARTY_NOTICES.md) describe fonts, artwork, profiles and bundled runtime libraries. All independent material remains subject to its applicable terms.
+**Reviewed OrcaSlicer binaries:** MakerVault distributes compatibility-modified Orca 2.5.0, 2.5.3 and 2.5.4 builds to support Creality cut-retraction values while preserving the native printer profiles. Their exact upstream commits, modification, binary checksums, build instructions and source availability are documented in the [MakerVault corresponding-source record](https://github.com/gavrd7/MakerVault/blob/main/docs/development/orca-corresponding-source.md). The separate [third-party notices](https://github.com/gavrd7/MakerVault/blob/main/THIRD_PARTY_NOTICES.md) describe fonts, artwork, profiles and bundled runtime libraries. All independent material remains subject to its applicable terms.
 
 ## Review G-code before printing
 

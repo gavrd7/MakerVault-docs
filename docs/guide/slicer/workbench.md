@@ -49,7 +49,9 @@ You can use the shared paint, model-selection, modifier, support-enforcer, seam 
 
 ## Imported 3MF projects, full plates and previews
 
-- **Open project (.3mf)** supports MakerVault-saved projects and geometry extraction from compatible third-party 3MF files. MakerVault's own projects retain editable workbench state; **external slicer archives import their geometry onto one new plate only**. The original native vendor settings, painted regions and editable multi-plate structure are not recovered; review and choose new profiles before slicing.
+Use **Open project (.3mf)** to bring in a saved MakerVault project or a compatible project exported by another slicer. Review the detected plate, placement, separate parts, colours and compatible settings before replacing unsaved work. Parts imported as one assembly remain separately editable; their shared assembly is not treated as an overlap just because their bounding boxes touch or intersect.
+
+Use **Imported 3MF settings** to find compatible printer, process or filament profiles in the selected engine's official catalogue. Apply supported print settings and explicitly map source filaments to your chosen materials. Imported display colours do not select physical bays. Unsupported vendor settings, paint or modifiers may not carry over; review the import summary before slicing. Use **Add models** if you only want the geometry on your current plate.
 - **Dense and mixed plates** can include up to 200 positioned instances, subject to source-mesh limits, bed clearance, CPU, memory, archive limits and engine execution. This is a model-count ceiling, not a guarantee that every full bed slices successfully.
 - **G-code preview** streams complete layers without intentionally truncating the original toolpaths. On a mobile connection interrupted while loading a large file, select **Retry remaining layers** rather than treating a partial preview as complete.
 - **Source-based thumbnails** depict geometry, cavities, cuts and supported paint. Display colour follows physical filament information where available, linked spool and native presets, but a thumbnail-only colour override **never** alters the tool or material printed.
@@ -58,7 +60,7 @@ You can use the shared paint, model-selection, modifier, support-enforcer, seam 
 
 When you install, remove or activate another native engine release, the workbench refreshes the active version, supported capabilities and native profile choices. **Search official profiles** uses the actual active installed release, not just a previously selected label. For a known printer it suggests an unambiguous matching manufacturer/model; for filament presets, the selected printer model prefills the editable search field and **Generic** filters real native catalogues across manufacturers without discarding upstream source information. Internal parent presets are hidden from search, but their inheritance remains available.
 
-Check the printer/nozzle and print process after a version change. Re-import compatible profiles if needed; never rename an old engine's preset to make it appear native to a different version. OrcaSlicer 2.5.0 and reviewed 2.5.3 can both be retained and activated independently.
+Check the printer/nozzle and print process after a version change. Re-import compatible profiles if needed; never rename an old engine's preset to make it appear native to a different version. OrcaSlicer 2.5.0, 2.5.3 and reviewed 2.5.4 can be retained and activated independently.
 
 For Anycubic Slicer Next, native painting, modifiers, material assignments and prime-tower combinations require exact-binary qualification. Software-verified plain models can use as many as 16 logical material tools, but this does not verify physical ACE feeder mapping. The reviewed 2.0.0.7 native CLI rejects different per-object variable-layer schedules when the prime tower is enabled; do not silently turn it off. Stock manual directional flushing is not honoured; only a separately verified, narrowly bounded alternative tower-purge mode can be used. See [Anycubic Slicer Next](anycubic.md) before choosing unusual combinations.
 
@@ -66,9 +68,23 @@ For UltiMaker Cura, use the shared settings and normal **Slice** action. Open th
 
 ## G-code inspection and printing
 
+Use **Slice** next to the profile controls at the top or use the matching button at the bottom. Supported infill and layer patterns show a small preview icon.
+
+During slicing, the Workbench shows the stage and elapsed time. Supported engine versions also report their own percentage while generating G-code. MakerVault still checks and saves the result after generation; the percentage is not an estimate of time remaining.
+
+In **Saved Slicer Jobs**, **Remove failed slices** includes older pages of results. **Clear removed G-code history** only clears the retained records of already removed output. Neither action deletes saved library files or project drafts.
+
+
+
 The G-code viewer shows supported estimates and comments, including generated filament use, printer/profile hints and, where present, actual versus profile-only temperature evidence. Preview analysis is bounded; it is not a full hardware simulation or guarantee of safe print-start G-code.
 
 Printer dispatch uses separate supported adapters, review and explicit confirmation. Some connections are monitoring-only. For saved output and transfer options, read [G-code Library and printer submission](../using/gcode-and-print-submission.md).
+
+### Supervised Creality CFS printing
+
+Use a newly sliced, eligible Creality Print job for a matching **K2 or K2 Plus** on a native Creality connection. Stock profiles with supported Creality Print builds can slice 3–16 assigned materials, subject to loaded bays and printer configuration. A three-colour K2 print was tested on hardware; higher counts and K2 Plus were checked in software, not on physical printers.
+
+Before choosing **Review & start print**, confirm the printer is idle and review each proposed CFS bay and its loaded filament. MakerVault verifies the file and live mapping before sending a start command. Follow the on-screen review and type `START K2 TEST` when prompted to authorise one print-start. Watch the printer for acceptance. If acceptance is unclear, check the printer and its receipt before sending again. The expanded supervised route applies to G-code up to **8 MiB**. Older results need a fresh qualifying slice; unsupported layouts remain ineligible.
 
 ## Mobile and screenshots
 

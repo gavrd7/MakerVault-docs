@@ -39,9 +39,7 @@ The Model Library analyses geometry locally; the separate **MakerVault Slicer** 
 
 ## Open a 3MF created in another slicer (v1.7.3)
 
-A valid 3MF from another slicer may contain geometry even though it is **not** a MakerVault saved-project 3MF. In v1.7.3, which includes [PR #215](https://github.com/gavrd7/MakerVault/pull/215), selecting **Open project (.3mf)** attempts a safe geometry-only import into a **new single-plate** MakerVault workspace, using the same bounded conversion as **Add model**. The interface tells you that original manufacturer printer/process/filament profiles, native paint and editable multi-part or multiple-plate structure were not restored. Choose profiles and validate tool assignments again before slicing.
-
-MakerVault-created project 3MFs still round-trip their stored project settings. Invalid or unsafe archives must be rejected, not automatically interpreted as a foreign project. This geometry-only fallback is included in **v1.7.3**; see [the release guidance](../v1-7-3.md).
+To reuse a compatible project from another slicer, choose **Open project (.3mf)** and review the plate, parts, placements, colours and compatible settings before importing. In **Imported 3MF settings**, find missing profiles in the selected engine's official catalogue and review how imported filaments map to your materials. Some vendor settings or paint cannot be carried over. Choose **Add models** if you only want geometry; MakerVault-created project 3MFs still restore their saved workbench state. See [Imported 3MF projects](../slicer/workbench.md#imported-3mf-projects-full-plates-and-previews).
 
 ## Saved 3MF settings
 
