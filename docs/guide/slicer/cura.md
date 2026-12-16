@@ -12,7 +12,7 @@ Uninstalling a version does not delete your saved drafts or previously generated
 
 ## Find profiles and printer artwork
 
-Select your printer, then use **Search official profiles** in the shared [profile picker](engines.md#find-and-import-native-profiles). Choose a native printer, nozzle, filament and process combination offered by the active Cura release. The available combinations depend on the actual profile catalogue; do not substitute a nearby model because its name is similar. A K1 Max profile, for example, does not match a K1 or K2.
+Select your printer, then use **Search official profiles** in the shared [profile picker](engines.md#find-and-import-native-profiles). Choose a compatible native printer, filament and process combination from the active Cura release. Filament labels show diameter where provided by Cura. Match the diameter required by the printer profile (for example, 1.75 mm), not the nozzle diameter. The **Profile default** nozzle works without choosing an alternative. The available combinations depend on the actual profile catalogue; do not substitute a nearby model because its name is similar. A K1 Max profile, for example, does not match a K1 or K2.
 
 Cura bed artwork is used when available. Otherwise the Workbench uses the standard MakerVault bed with the selected profile’s dimensions. Shaded areas can mark native no-print zones; keep models and adhesion paths inside the printable area.
 
