@@ -25,8 +25,8 @@ sudo docker compose logs --tail=100 makervault
 If you pin release images in `.env`, use the same release tag for both the application and slicer before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.9.1
-MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.9.1
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.9.3
+MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.9.3
 ```
 
 ## Upgrading with MakerVault Slicer
@@ -44,7 +44,7 @@ sudo docker compose up -d
 sudo docker compose ps
 ```
 
-Installed native engine binaries and their registry persist in the separate engine-store named volume or bind mount. The image containing the storage migration prepares ordinary root-owned mounts without Compose changes; compliant installer-owned stores are retained. Check `docker compose logs makervault-slicer` if the filesystem rejects migration. Never delete engine storage to resolve permissions. Updating the application does not automatically change active native engine versions. The engine manager discovers compatible releases, verifies downloads, switches retained versions and explicitly uninstalls engines. Official profile search follows the active engine version selected by the installer. OrcaSlicer's reviewed 2.5.0/2.5.3 compatibility binaries and PrusaSlicer's official signed Flathub/OSTree installation retain their own integrity checks.
+Installed native engine binaries and their registry persist in the separate engine-store named volume or bind mount. The image containing the storage migration prepares ordinary root-owned mounts without Compose changes; compliant installer-owned stores are retained. Check `docker compose logs makervault-slicer` if the filesystem rejects migration. Never delete engine storage to resolve permissions. Updating the application does not automatically change active native engine versions. The engine manager discovers compatible releases, verifies downloads, switches retained versions and explicitly uninstalls engines. Official profile search follows the active engine version selected by the installer. OrcaSlicer's reviewed 2.5.0, 2.5.3 and 2.5.4 compatibility binaries and PrusaSlicer's official signed Flathub/OSTree installation retain their own integrity checks.
 
 **Older staging deployments:** the previous Compose overlays are retired. Before upgrading, identify your existing private `.env`, any `.slicer-staging.env`, Docker volumes and installed engine identities. Preserve everything and verify the combined release image and permissions before removing legacy services. Do not run `docker compose down -v`: it can erase database, media, keys and slicer engine storage.
 
@@ -56,7 +56,7 @@ The paired MakerVault application and slicer images carry their own release iden
 
 After updating the application and worker, check their health and open **View engine installations** to confirm installed/active versions. Open official profile search for the selected printer: it should use the active engine release and suggest a real matching machine preset where the native catalogue provides one. The **Generic** filament manufacturer option filters native profile results and does not create a new vendor. Inspect machine/nozzle and tool profiles before running a small test slice.
 
-For OrcaSlicer, reviewed 2.5.0 and 2.5.3 are separately managed and can be switched without replacing the rest of the stack. Hardware-specific material systems require separate physical validation before relying on print-start or purge behaviour.
+For OrcaSlicer, reviewed 2.5.0, 2.5.3 and 2.5.4 are separately managed and can be switched without replacing the rest of the stack. Hardware-specific material systems require separate physical validation before relying on print-start or purge behaviour.
 
 ## Check the result
 
@@ -67,6 +67,12 @@ Sign in, confirm the version, open a project, download a private file and inspec
 ## If an update fails
 
 Read the application logs first. Preserve the original backup and avoid repeated destructive experiments. If you need to return to an earlier version, restore the matching database, files, key and configuration with that earlier application version on a clean target. Older code may not understand an upgraded database.
+
+## After upgrading to v1.9.3
+
+Update the application and slicer worker together and keep the existing engine store. In Engine Manager, refresh available releases to download **OrcaSlicer 2.5.4**. Choose it explicitly after installation if you want to switch; existing versions remain available for rollback.
+
+Re-slice affected Creality plates to get output eligible for reviewed CFS submission. Older G-code is not changed by the upgrade. Review the current CFS bay mapping before confirming a print-start.
 
 ## After upgrading to v1.9.1
 
