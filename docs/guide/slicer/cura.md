@@ -5,7 +5,7 @@ Cura is an independently installed native engine for the shared MakerVault Slice
 ## Install the native engine
 
 1. Use a matching MakerVault application and slicer release on the supported [Linux AMD64 slicer platform](installation.md#supported-platforms).
-2. As an administrator, open **MakerVault Slicer → View engine installations**, select **UltiMaker Cura** and a compatible version, then choose **Install**. MakerVault checks the native package against UltiMaker’s official signature.
+2. Open **MakerVault Slicer → View engine installations**, select **UltiMaker Cura** and a compatible version, then choose **Install**. MakerVault checks the native package against UltiMaker’s official signature. If your installation restricts engine management to administrators, ask an administrator to install it.
 3. Select the installed version in the engine manager. Use the same controls to update, switch to an installed version or uninstall. A queued or running slice protects its runtime from removal.
 
 Uninstalling a version does not delete your saved drafts or previously generated G-code. If a draft uses a removed runtime, reinstall that version or choose an installed version and compatible profiles before slicing again. See [Install and manage MakerVault Slicer](installation.md).

@@ -54,7 +54,7 @@ extra_javascript:
   - assets/guide-search.js
 extra:
   generator: false
-copyright: MakerVault · Guide for v1.9.3
+copyright: MakerVault · Guide for v1.9.4
 nav:
   - Welcome: index.md
   - Getting started:
