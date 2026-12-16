@@ -70,6 +70,8 @@ For UltiMaker Cura, use the shared settings and normal **Slice** action. Open th
 
 Use **Slice** next to the profile controls at the top or use the matching button at the bottom. Supported infill and layer patterns show a small preview icon.
 
+During slicing, the Workbench shows the stage and elapsed time. Supported engine versions also report their own percentage while generating G-code. MakerVault still checks and saves the result after generation; the percentage is not an estimate of time remaining.
+
 In **Saved Slicer Jobs**, **Remove failed slices** includes older pages of results. **Clear removed G-code history** only clears the retained records of already removed output. Neither action deletes saved library files or project drafts.
 
 
@@ -82,7 +84,7 @@ Printer dispatch uses separate supported adapters, review and explicit confirmat
 
 Use a newly sliced, eligible Creality Print job for a matching **K2 or K2 Plus** on a native Creality connection. Stock profiles with supported Creality Print builds can slice 3–16 assigned materials, subject to loaded bays and printer configuration. A three-colour K2 print was tested on hardware; higher counts and K2 Plus were checked in software, not on physical printers.
 
-Before choosing **Review & start print**, confirm the printer is idle and review each proposed CFS bay and its loaded filament. MakerVault verifies the file and live mapping before sending a start command. Follow the on-screen confirmation and watch the printer for acceptance. If acceptance is unclear, check the printer and its receipt before sending again. The expanded supervised route applies to G-code up to **8 MiB**. Older results need a fresh qualifying slice; unsupported layouts remain ineligible.
+Before choosing **Review & start print**, confirm the printer is idle and review each proposed CFS bay and its loaded filament. MakerVault verifies the file and live mapping before sending a start command. Follow the on-screen review and type `START K2 TEST` when prompted to authorise one print-start. Watch the printer for acceptance. If acceptance is unclear, check the printer and its receipt before sending again. The expanded supervised route applies to G-code up to **8 MiB**. Older results need a fresh qualifying slice; unsupported layouts remain ineligible.
 
 ## Mobile and screenshots
 
