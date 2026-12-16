@@ -80,11 +80,11 @@ The G-code viewer shows supported estimates and comments, including generated fi
 
 Printer dispatch uses separate supported adapters, review and explicit confirmation. Some connections are monitoring-only. For saved output and transfer options, read [G-code Library and printer submission](../using/gcode-and-print-submission.md).
 
-### Supervised Creality CFS printing
+### Mapped Creality CFS printing
 
 Use a newly sliced, eligible Creality Print job for a matching **K2 or K2 Plus** on a native Creality connection. Stock profiles with supported Creality Print builds can slice 3–16 assigned materials, subject to loaded bays and printer configuration. A three-colour K2 print was tested on hardware; higher counts and K2 Plus were checked in software, not on physical printers.
 
-Before choosing **Review & start print**, confirm the printer is idle and review each proposed CFS bay and its loaded filament. MakerVault verifies the file and live mapping before sending a start command. Follow the on-screen review and type `START K2 TEST` when prompted to authorise one print-start. Watch the printer for acceptance. If acceptance is unclear, check the printer and its receipt before sending again. The expanded supervised route applies to G-code up to **8 MiB**. Older results need a fresh qualifying slice; unsupported layouts remain ineligible.
+Before choosing **Review & start print**, confirm the printer is idle and review each proposed CFS bay and its loaded filament. MakerVault verifies the file and live mapping before sending a start command. Confirm the normal print review to authorise one start. No separate hardware-test checkbox or typed phrase is needed for eligible expanded slices. Watch the printer for acceptance. If acceptance is unclear, check the printer and its receipt before sending again. The expanded mapped-print route applies to G-code up to **8 MiB**. Older results need a fresh qualifying slice; unsupported layouts remain ineligible.
 
 ## Mobile and screenshots
 
