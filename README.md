@@ -5,7 +5,7 @@
 <h1 align="center">MakerVault User Guide</h1>
 
 <p align="center">
-  The user guide for <strong>MakerVault v1.9.4</strong> — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
+  The user guide for <strong>MakerVault v1.9.5</strong> — a self-hosted workspace for maker projects, electronics inventory and 3D printing.
 </p>
 
 <p align="center">

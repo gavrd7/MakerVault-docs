@@ -25,8 +25,8 @@ sudo docker compose logs --tail=100 makervault
 If you pin release images in `.env`, use the same release tag for both the application and slicer before pulling. For example:
 
 ```dotenv
-MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.9.4
-MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.9.4
+MAKERVAULT_IMAGE=ghcr.io/gavrd7/makervault:1.9.5
+MAKERVAULT_SLICER_WORKER_IMAGE=ghcr.io/gavrd7/makervault-slicer:1.9.5
 ```
 
 ## Upgrading with MakerVault Slicer
@@ -67,6 +67,12 @@ Sign in, confirm the version, open a project, download a private file and inspec
 ## If an update fails
 
 Read the application logs first. Preserve the original backup and avoid repeated destructive experiments. If you need to return to an earlier version, restore the matching database, files, key and configuration with that earlier application version on a clean target. Older code may not understand an upgraded database.
+
+## After upgrading to v1.9.5
+
+Update the **application and slicer worker together** and keep your existing engine store. Installed versions appear independently of upstream release checks in Engine Manager. No engines need to be reinstalled for this upgrade.
+
+If a Cura filament name appears in more than one diameter, choose the diameter required by the signed printer profile. This is separate from nozzle size. Leave the nozzle on **Profile default** unless you need a compatible alternative.
 
 ## After upgrading to v1.9.4
 
