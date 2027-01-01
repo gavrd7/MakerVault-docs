@@ -61,6 +61,7 @@ The following chapters explain specific tasks in more detail:
 - [Set up MakerVault Slicer](docs/guide/slicer/installation.md) — native engine installation, versions and the separate slicer container.
 - [Install and select slicing profiles](docs/guide/slicer/engines.md) — compatible native printer, process and filament profiles.
 - [Prepare, paint and slice](docs/guide/slicer/workbench.md) — build plates, materials, painting and G-code review.
+- [Connect Spoolman or Spoolman-NG](docs/guide/integrations/spoolman.md) — inventory synchronisation with optional API credentials or a compatible machine-authenticated gateway.
 - [Update MakerVault](docs/guide/administration/updates.md) — preserve data, keys, installed engines and profiles.
 - [Back up and restore](docs/guide/administration/backup.md) — safeguard your installation before major changes.
 
